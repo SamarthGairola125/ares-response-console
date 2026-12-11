@@ -1,0 +1,292 @@
+[
+ {
+  "id": "nepal",
+  "cfg": "v9",
+  "modules": 3,
+  "sensing": 3,
+  "cov": 97,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 133,
+  "exact": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+  "alive": null,
+  "clock": null,
+  "truthMoved": null,
+  "est": 406,
+  "truth": 405,
+  "errPct": 0.2,
+  "inRange": true,
+  "found": 329,
+  "ms": 1054
+ },
+ {
+  "id": "nepal",
+  "cfg": "order",
+  "modules": 3,
+  "sensing": 3,
+  "cov": 97,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 133,
+  "exact": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+  "alive": {
+   "plan": 351.6,
+   "chosen": 351.6
+  },
+  "clock": {
+   "plan": {
+    "60": 174.6,
+    "180": 366.5,
+    "360": 366.5,
+    "720": 366.5,
+    "1440": 366.5
+   },
+   "chosen": {
+    "60": 174.6,
+    "180": 366.5,
+    "360": 366.5,
+    "720": 366.5,
+    "1440": 366.5
+   }
+  },
+  "anchors": null,
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 406,
+  "truth": 405,
+  "errPct": 0.2,
+  "inRange": true,
+  "found": 329,
+  "ms": 1043
+ },
+ {
+  "id": "nepal",
+  "cfg": "anchors",
+  "modules": 3,
+  "sensing": 3,
+  "cov": 97,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 133,
+  "exact": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+  "alive": {
+   "plan": 351.6,
+   "chosen": 351.6
+  },
+  "clock": {
+   "plan": {
+    "60": 174.6,
+    "180": 366.5,
+    "360": 366.5,
+    "720": 366.5,
+    "1440": 366.5
+   },
+   "chosen": {
+    "60": 174.6,
+    "180": 366.5,
+    "360": 366.5,
+    "720": 366.5,
+    "1440": 366.5
+   }
+  },
+  "anchors": {
+   "count": 3,
+   "of": 3,
+   "bins": 7,
+   "note": null
+  },
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 406,
+  "truth": 405,
+  "errPct": 0.2,
+  "inRange": true,
+  "found": 329,
+  "ms": 928
+ },
+ {
+  "id": "nepal",
+  "cfg": "scan",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 99.5,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 133,
+  "exact": "greedy is already optimal",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": {
+   "modulesScanning": 2,
+   "extraCellsPerModule": 19,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 407,
+  "truth": 407,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 324,
+  "ms": 6274
+ },
+ {
+  "id": "nepal",
+  "cfg": "dynamics",
+  "modules": 6,
+  "sensing": 6,
+  "cov": 91.1,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 302,
+  "exact": "exact (proven optimal) plan adopted: 6 modules meet the target; greedy did not meet it with 24",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": null,
+  "dynamics": {
+   "people": 131.2800243633073,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 106,
+  "est": 404,
+  "truth": 407,
+  "errPct": -0.7,
+  "inRange": true,
+  "found": 338,
+  "ms": 2176
+ },
+ {
+  "id": "nepal",
+  "cfg": "rec10",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 99.5,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 133,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 362.8,
+   "chosen": 362.8
+  },
+  "clock": {
+   "plan": {
+    "60": 192.8,
+    "180": 377.9,
+    "360": 377.9,
+    "720": 377.9,
+    "1440": 377.9
+   },
+   "chosen": {
+    "60": 192.8,
+    "180": 377.9,
+    "360": 377.9,
+    "720": 377.9,
+    "1440": 377.9
+   }
+  },
+  "anchors": {
+   "count": 2,
+   "of": 2,
+   "bins": 7,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 2,
+   "extraCellsPerModule": 19,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 407,
+  "truth": 407,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 324,
+  "ms": 5725
+ },
+ {
+  "id": "nepal",
+  "cfg": "all10",
+  "modules": 3,
+  "sensing": 3,
+  "cov": 95.3,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 182,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 347.1,
+   "chosen": 347.5
+  },
+  "clock": {
+   "plan": {
+    "60": 179.7,
+    "180": 358.6,
+    "360": 358.6,
+    "720": 358.6,
+    "1440": 358.6
+   },
+   "chosen": {
+    "60": 179.7,
+    "180": 345.9,
+    "360": 358.6,
+    "720": 358.6,
+    "1440": 358.6
+   }
+  },
+  "anchors": {
+   "count": 3,
+   "of": 3,
+   "bins": 7,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 3,
+   "extraCellsPerModule": 17.7,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": {
+   "people": 131.2800243633073,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 106,
+  "est": 404,
+  "truth": 404,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 332,
+  "ms": 6079
+ }
+]

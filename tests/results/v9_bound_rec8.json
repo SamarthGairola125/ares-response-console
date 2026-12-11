@@ -1,0 +1,173 @@
+[
+ {
+  "id": "dehradun",
+  "preset": "rec8",
+  "kind": "time-weighted: target in ≥ 80 % of hours",
+  "greedy": 24,
+  "budget": 24,
+  "met": false,
+  "lp": 8.795,
+  "lb": 17,
+  "provenOptimal": true,
+  "optimum": 17,
+  "mipStatus": "Optimal",
+  "mipMs": 34765,
+  "cols": 2141,
+  "rows": 5702,
+  "budgetBest": null,
+  "exactSwitch": {
+   "status": "exact solve did not finish: greedy kept",
+   "adopted": false,
+   "preModules": 24,
+   "sense": 24,
+   "cov": 0.8491,
+   "met": false,
+   "share": 0.72,
+   "ms": 21534
+  },
+  "greedyPlan": {
+   "preModules": 24,
+   "cov": 0.8491,
+   "share": 0.72
+  },
+  "note": "A plan with 17 modules reaches the same target (greedy: 24); no plan can use fewer — proven optimal."
+ },
+ {
+  "id": "wayanad",
+  "preset": "rec8",
+  "kind": "time-weighted: target in ≥ 80 % of hours",
+  "greedy": 2,
+  "budget": 24,
+  "met": true,
+  "lp": 0.795,
+  "lb": 2,
+  "provenOptimal": true,
+  "optimum": 2,
+  "mipStatus": "Optimal",
+  "mipMs": 711,
+  "cols": 2850,
+  "rows": 6803,
+  "budgetBest": null,
+  "exactSwitch": {
+   "status": "greedy is already optimal",
+   "adopted": false,
+   "preModules": 2,
+   "sense": 2,
+   "cov": 0.9506,
+   "met": true,
+   "share": 1,
+   "ms": 2066
+  },
+  "greedyPlan": {
+   "preModules": 2,
+   "cov": 0.9506,
+   "share": 1
+  },
+  "note": "Proven optimal: no plan reaches the target with fewer than 2 modules."
+ },
+ {
+  "id": "assam",
+  "preset": "rec8",
+  "kind": "time-weighted: target in ≥ 80 % of hours",
+  "greedy": 26,
+  "budget": 26,
+  "met": false,
+  "lp": 55.951,
+  "lb": 56,
+  "provenOptimal": false,
+  "optimum": 156,
+  "mipStatus": "Time limit reached",
+  "mipMs": 45760,
+  "cols": 2950,
+  "rows": 15471,
+  "budgetBest": {
+   "modules": 26,
+   "cov": 0.5135,
+   "share": 0,
+   "optimal": true,
+   "greedyCov": 0.5078
+  },
+  "exactSwitch": {
+   "status": "exact solve did not finish: greedy kept",
+   "adopted": false,
+   "preModules": 26,
+   "sense": 26,
+   "cov": 0.5078,
+   "met": false,
+   "share": 0,
+   "ms": 25728
+  },
+  "greedyPlan": {
+   "preModules": 26,
+   "cov": 0.5078,
+   "share": 0
+  },
+  "note": "No plan can reach the target with fewer than 56 modules (linear-programming bound)."
+ },
+ {
+  "id": "delhi",
+  "preset": "rec8",
+  "kind": "time-weighted: target in ≥ 80 % of hours",
+  "greedy": 8,
+  "budget": 26,
+  "met": true,
+  "lp": 3.668,
+  "lb": 7,
+  "provenOptimal": true,
+  "optimum": 7,
+  "mipStatus": "Optimal",
+  "mipMs": 6884,
+  "cols": 2160,
+  "rows": 6797,
+  "budgetBest": null,
+  "exactSwitch": {
+   "status": "exact plan adopted: 7 modules instead of 8",
+   "adopted": true,
+   "preModules": 9,
+   "sense": 9,
+   "cov": 0.9283,
+   "met": true,
+   "share": 1,
+   "ms": 13901
+  },
+  "greedyPlan": {
+   "preModules": 9,
+   "cov": 0.913,
+   "share": 1
+  },
+  "note": "A plan with 7 modules reaches the same target (greedy: 8); no plan can use fewer — proven optimal."
+ },
+ {
+  "id": "nepal",
+  "preset": "rec8",
+  "kind": "time-weighted: target in ≥ 80 % of hours",
+  "greedy": 3,
+  "budget": 24,
+  "met": true,
+  "lp": 1.611,
+  "lb": 3,
+  "provenOptimal": true,
+  "optimum": 3,
+  "mipStatus": "Optimal",
+  "mipMs": 512,
+  "cols": 805,
+  "rows": 5828,
+  "budgetBest": null,
+  "exactSwitch": {
+   "status": "greedy is already optimal",
+   "adopted": false,
+   "preModules": 3,
+   "sense": 3,
+   "cov": 0.97,
+   "met": true,
+   "share": 1,
+   "ms": 1403
+  },
+  "greedyPlan": {
+   "preModules": 3,
+   "cov": 0.97,
+   "share": 1
+  },
+  "note": "Proven optimal: no plan reaches the target with fewer than 3 modules."
+ }
+]

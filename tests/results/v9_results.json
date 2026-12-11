@@ -1,0 +1,187 @@
+[
+ {
+  "id": "dehradun",
+  "v8": {
+   "modules": 24,
+   "sensing": 24,
+   "coverage": 84.9,
+   "hoursHeld": 72,
+   "met": false,
+   "lastUpMin": 455,
+   "estimate": 241,
+   "truth": 254,
+   "errPct": -5.1,
+   "range90": [
+    229,
+    253
+   ],
+   "method": "greedy",
+   "truthInRange": false
+  },
+  "v9": {
+   "modules": 17,
+   "sensing": 17,
+   "coverage": 83.2,
+   "hoursHeld": 84,
+   "met": true,
+   "lastUpMin": 335,
+   "estimate": 267,
+   "truth": 256,
+   "errPct": 4.4,
+   "range90": [
+    256,
+    278
+   ],
+   "method": "exact (proven optimal) plan adopted: 17 modules meet the target; greedy did not meet it with 24 · pre-computed",
+   "truthInRange": true
+  }
+ },
+ {
+  "id": "wayanad",
+  "v8": {
+   "modules": 2,
+   "sensing": 2,
+   "coverage": 95.1,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 33,
+   "estimate": 561,
+   "truth": 443,
+   "errPct": 26.6,
+   "range90": [
+    511,
+    611
+   ],
+   "method": "greedy",
+   "truthInRange": false
+  },
+  "v9": {
+   "modules": 2,
+   "sensing": 2,
+   "coverage": 95.1,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 33,
+   "estimate": 416,
+   "truth": 443,
+   "errPct": -6.1,
+   "range90": [
+    364,
+    468
+   ],
+   "method": "greedy is already optimal: 2 modules proven to be the fewest · pre-computed",
+   "truthInRange": true
+  }
+ },
+ {
+  "id": "assam",
+  "v8": {
+   "modules": 26,
+   "sensing": 26,
+   "coverage": 50.8,
+   "hoursHeld": 0,
+   "met": false,
+   "lastUpMin": 672,
+   "estimate": 745,
+   "truth": 680,
+   "errPct": 9.6,
+   "range90": [
+    726,
+    765
+   ],
+   "method": "greedy",
+   "truthInRange": false
+  },
+  "v9": {
+   "modules": 26,
+   "sensing": 26,
+   "coverage": 51.3,
+   "hoursHeld": 0,
+   "met": false,
+   "lastUpMin": 623,
+   "estimate": 691,
+   "truth": 668,
+   "errPct": 3.5,
+   "range90": [
+    650,
+    733
+   ],
+   "method": "fleet-limited: target needs 56+ modules; exact best 26-module plan adopted (time-weighted cover 51.3 % vs greedy 50.8 %, hours met 0 % vs 0 %)",
+   "truthInRange": true
+  }
+ },
+ {
+  "id": "delhi",
+  "v8": {
+   "modules": 9,
+   "sensing": 8,
+   "coverage": 91.3,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 152,
+   "estimate": 561,
+   "truth": 549,
+   "errPct": 2.3,
+   "range90": [
+    542,
+    581
+   ],
+   "method": "greedy",
+   "truthInRange": true
+  },
+  "v9": {
+   "modules": 9,
+   "sensing": 7,
+   "coverage": 92.8,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 197,
+   "estimate": 550,
+   "truth": 549,
+   "errPct": 0.1,
+   "range90": [
+    537,
+    562
+   ],
+   "method": "exact (proven optimal) plan adopted: 7 modules instead of 8 · pre-computed",
+   "truthInRange": true
+  }
+ },
+ {
+  "id": "nepal",
+  "v8": {
+   "modules": 3,
+   "sensing": 3,
+   "coverage": 97,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 133,
+   "estimate": 375,
+   "truth": 405,
+   "errPct": -7.4,
+   "range90": [
+    350,
+    400
+   ],
+   "method": "greedy",
+   "truthInRange": false
+  },
+  "v9": {
+   "modules": 3,
+   "sensing": 3,
+   "coverage": 97,
+   "hoursHeld": 100,
+   "met": true,
+   "lastUpMin": 133,
+   "estimate": 406,
+   "truth": 405,
+   "errPct": 0.2,
+   "range90": [
+    392,
+    419
+   ],
+   "method": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+   "truthInRange": true
+  }
+ }
+]

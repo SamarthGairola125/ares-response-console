@@ -1,0 +1,292 @@
+[
+ {
+  "id": "assam",
+  "cfg": "v9",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 51.3,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 623,
+  "exact": "fleet-limited: target needs 56+ modules; exact best 26-module plan adopted (time-weighted cover 51.3 % vs greedy 50.8 %, hours met 0 % vs 0 %)",
+  "alive": null,
+  "clock": null,
+  "truthMoved": null,
+  "est": 691,
+  "truth": 668,
+  "errPct": 3.5,
+  "inRange": true,
+  "found": 542,
+  "ms": 3168
+ },
+ {
+  "id": "assam",
+  "cfg": "order",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 51.3,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 616,
+  "exact": "fleet-limited: target needs 56+ modules; exact best 26-module plan adopted (time-weighted cover 51.3 % vs greedy 50.8 %, hours met 0 % vs 0 %)",
+  "alive": {
+   "plan": 290.3,
+   "chosen": 291.1
+  },
+  "clock": {
+   "plan": {
+    "60": 47.3,
+    "180": 103.1,
+    "360": 209.9,
+    "720": 308.3,
+    "1440": 308.3
+   },
+   "chosen": {
+    "60": 47.3,
+    "180": 122.1,
+    "360": 207.2,
+    "720": 308.3,
+    "1440": 308.3
+   }
+  },
+  "anchors": null,
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 689,
+  "truth": 668,
+  "errPct": 3.2,
+  "inRange": true,
+  "found": 540,
+  "ms": 7033
+ },
+ {
+  "id": "assam",
+  "cfg": "anchors",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 51.3,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 621,
+  "exact": "fleet-limited: target needs 56+ modules; exact best 26-module plan adopted (time-weighted cover 51.3 % vs greedy 50.8 %, hours met 0 % vs 0 %)",
+  "alive": {
+   "plan": 290.3,
+   "chosen": 290
+  },
+  "clock": {
+   "plan": {
+    "60": 47.3,
+    "180": 103.1,
+    "360": 209.9,
+    "720": 308.3,
+    "1440": 308.3
+   },
+   "chosen": {
+    "60": 47.3,
+    "180": 101.6,
+    "360": 204.7,
+    "720": 308.3,
+    "1440": 308.3
+   }
+  },
+  "anchors": {
+   "count": 12,
+   "of": 26,
+   "bins": 14,
+   "note": null
+  },
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 693,
+  "truth": 668,
+  "errPct": 3.7,
+  "inRange": true,
+  "found": 543,
+  "ms": 2987
+ },
+ {
+  "id": "assam",
+  "cfg": "scan",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 72.1,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 683,
+  "exact": "exact solve did not finish in time: greedy kept",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": {
+   "modulesScanning": 26,
+   "extraCellsPerModule": 8.8,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 708,
+  "truth": 675,
+  "errPct": 4.9,
+  "inRange": true,
+  "found": 620,
+  "ms": 86251
+ },
+ {
+  "id": "assam",
+  "cfg": "dynamics",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 44.7,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 671,
+  "exact": "fleet-limited: target needs 69+ modules; exact best 26-module plan adopted (time-weighted cover 44.7 % vs greedy 44.2 %, hours met 0 % vs 0 %)",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": null,
+  "dynamics": {
+   "people": 199.6582413794886,
+   "hours": 4,
+   "share": 0.43233235838169365,
+   "type": "flood",
+   "truthMoved": null
+  },
+  "truthMoved": 92,
+  "est": 692,
+  "truth": 664,
+  "errPct": 4.3,
+  "inRange": true,
+  "found": 531,
+  "ms": 41746
+ },
+ {
+  "id": "assam",
+  "cfg": "rec10",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 72.1,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 670,
+  "exact": "exact solve did not finish in time: greedy kept",
+  "alive": {
+   "plan": 423,
+   "chosen": 420.3
+  },
+  "clock": {
+   "plan": {
+    "60": 45.4,
+    "180": 192,
+    "360": 365.3,
+    "720": 442.7,
+    "1440": 442.7
+   },
+   "chosen": {
+    "60": 73.8,
+    "180": 168.8,
+    "360": 310,
+    "720": 442.7,
+    "1440": 442.7
+   }
+  },
+  "anchors": {
+   "count": 8,
+   "of": 26,
+   "bins": 14,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 26,
+   "extraCellsPerModule": 8.8,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 711,
+  "truth": 675,
+  "errPct": 5.4,
+  "inRange": true,
+  "found": 622,
+  "ms": 23608
+ },
+ {
+  "id": "assam",
+  "cfg": "all10",
+  "modules": 26,
+  "sensing": 26,
+  "cov": 66.7,
+  "hoursHeld": 0,
+  "met": false,
+  "lastUp": 719,
+  "exact": "target needs 29+ modules, above the fleet limit; best-coverage solve did not finish: greedy kept",
+  "alive": {
+   "plan": 399.9,
+   "chosen": 400.1
+  },
+  "clock": {
+   "plan": {
+    "60": 84.7,
+    "180": 208.1,
+    "360": 305.1,
+    "720": 409.4,
+    "1440": 414.4
+   },
+   "chosen": {
+    "60": 76.1,
+    "180": 172.2,
+    "360": 314.5,
+    "720": 414.4,
+    "1440": 414.4
+   }
+  },
+  "anchors": {
+   "count": 5,
+   "of": 26,
+   "bins": 14,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 26,
+   "extraCellsPerModule": 9.3,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": {
+   "people": 199.6582413794886,
+   "hours": 4,
+   "share": 0.43233235838169365,
+   "type": "flood",
+   "truthMoved": null
+  },
+  "truthMoved": 92,
+  "est": 715,
+  "truth": 677,
+  "errPct": 5.6,
+  "inRange": true,
+  "found": 628,
+  "ms": 144964
+ }
+]

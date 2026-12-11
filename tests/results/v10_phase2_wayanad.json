@@ -1,0 +1,292 @@
+[
+ {
+  "id": "wayanad",
+  "cfg": "v9",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 95.1,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 33,
+  "exact": "greedy is already optimal: 2 modules proven to be the fewest · pre-computed",
+  "alive": null,
+  "clock": null,
+  "truthMoved": null,
+  "est": 416,
+  "truth": 443,
+  "errPct": -6.1,
+  "inRange": true,
+  "found": 278,
+  "ms": 1400
+ },
+ {
+  "id": "wayanad",
+  "cfg": "order",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 95.1,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 33,
+  "exact": "greedy is already optimal: 2 modules proven to be the fewest · pre-computed",
+  "alive": {
+   "plan": 392.3,
+   "chosen": 392.3
+  },
+  "clock": {
+   "plan": {
+    "60": 395.7,
+    "180": 395.7,
+    "360": 395.7,
+    "720": 395.7,
+    "1440": 395.7
+   },
+   "chosen": {
+    "60": 395.7,
+    "180": 395.7,
+    "360": 395.7,
+    "720": 395.7,
+    "1440": 395.7
+   }
+  },
+  "anchors": null,
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 416,
+  "truth": 443,
+  "errPct": -6.1,
+  "inRange": true,
+  "found": 278,
+  "ms": 1271
+ },
+ {
+  "id": "wayanad",
+  "cfg": "anchors",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 95.1,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 33,
+  "exact": "greedy is already optimal: 2 modules proven to be the fewest · pre-computed",
+  "alive": {
+   "plan": 392.3,
+   "chosen": 392.3
+  },
+  "clock": {
+   "plan": {
+    "60": 395.7,
+    "180": 395.7,
+    "360": 395.7,
+    "720": 395.7,
+    "1440": 395.7
+   },
+   "chosen": {
+    "60": 395.7,
+    "180": 395.7,
+    "360": 395.7,
+    "720": 395.7,
+    "1440": 395.7
+   }
+  },
+  "anchors": {
+   "count": 2,
+   "of": 2,
+   "bins": 5,
+   "note": null
+  },
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 416,
+  "truth": 443,
+  "errPct": -6.1,
+  "inRange": true,
+  "found": 278,
+  "ms": 1254
+ },
+ {
+  "id": "wayanad",
+  "cfg": "scan",
+  "modules": 1,
+  "sensing": 1,
+  "cov": 98.2,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 32,
+  "exact": "greedy is already optimal",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": {
+   "modulesScanning": 1,
+   "extraCellsPerModule": 6,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 419,
+  "truth": 445,
+  "errPct": -5.9,
+  "inRange": true,
+  "found": 282,
+  "ms": 16270
+ },
+ {
+  "id": "wayanad",
+  "cfg": "dynamics",
+  "modules": 2,
+  "sensing": 2,
+  "cov": 91.2,
+  "hoursHeld": 96,
+  "met": true,
+  "lastUp": 32,
+  "exact": "exact (proven optimal) plan adopted: 2 modules instead of 3",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": null,
+  "dynamics": {
+   "people": 76.29078155960926,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 87,
+  "est": 412,
+  "truth": 449,
+  "errPct": -8.3,
+  "inRange": true,
+  "found": 256,
+  "ms": 2624
+ },
+ {
+  "id": "wayanad",
+  "cfg": "rec10",
+  "modules": 1,
+  "sensing": 1,
+  "cov": 98.2,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 32,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 408,
+   "chosen": 408
+  },
+  "clock": {
+   "plan": {
+    "60": 411.4,
+    "180": 411.4,
+    "360": 411.4,
+    "720": 411.4,
+    "1440": 411.4
+   },
+   "chosen": {
+    "60": 411.4,
+    "180": 411.4,
+    "360": 411.4,
+    "720": 411.4,
+    "1440": 411.4
+   }
+  },
+  "anchors": {
+   "count": 1,
+   "of": 1,
+   "bins": 5,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 1,
+   "extraCellsPerModule": 6,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 419,
+  "truth": 445,
+  "errPct": -5.9,
+  "inRange": true,
+  "found": 282,
+  "ms": 16112
+ },
+ {
+  "id": "wayanad",
+  "cfg": "all10",
+  "modules": 1,
+  "sensing": 1,
+  "cov": 95,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 32,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 394.4,
+   "chosen": 394.4
+  },
+  "clock": {
+   "plan": {
+    "60": 397.3,
+    "180": 397.3,
+    "360": 397.3,
+    "720": 397.3,
+    "1440": 397.3
+   },
+   "chosen": {
+    "60": 397.3,
+    "180": 397.3,
+    "360": 397.3,
+    "720": 397.3,
+    "1440": 397.3
+   }
+  },
+  "anchors": {
+   "count": 1,
+   "of": 1,
+   "bins": 5,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 1,
+   "extraCellsPerModule": 6,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": {
+   "people": 76.29078155960926,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 87,
+  "est": 430,
+  "truth": 445,
+  "errPct": -3.4,
+  "inRange": true,
+  "found": 307,
+  "ms": 15505
+ }
+]

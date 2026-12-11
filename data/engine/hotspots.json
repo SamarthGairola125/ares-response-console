@@ -1,0 +1,12 @@
+[
+ {"id": "joshimath", "name": "Joshimath, Chamoli (Uttarakhand)", "lat": 30.555, "lon": 79.564, "hazard": "debris", "why": "Land subsidence (2023) and the 2021 Chamoli rock-ice avalanche downstream; ARES live test site"},
+ {"id": "rudraprayag", "name": "Rudraprayag – Kedarnath route (Uttarakhand)", "lat": 30.285, "lon": 78.982, "hazard": "debris", "why": "2013 Kedarnath flash flood and recurring monsoon landslides on the yatra route"},
+ {"id": "sahastradhara", "name": "Sahastradhara – Maldevta, Dehradun (Uttarakhand)", "lat": 30.366, "lon": 78.133, "hazard": "debris", "why": "2025 cloudburst (ARES scenario)"},
+ {"id": "mandi", "name": "Mandi – Beas valley (Himachal Pradesh)", "lat": 31.708, "lon": 76.932, "hazard": "flood", "why": "July 2023 Beas floods and landslides"},
+ {"id": "chungthang", "name": "Chungthang – Teesta valley (Sikkim)", "lat": 27.603, "lon": 88.646, "hazard": "flood", "why": "October 2023 South Lhonak glacial lake outburst flood"},
+ {"id": "kuruwa", "name": "Kuruwa, Darrang (Assam)", "lat": 26.258, "lon": 91.828, "hazard": "flood", "why": "2022 embankment breach (ARES scenario)"},
+ {"id": "dhemaji", "name": "Dhemaji (Assam)", "lat": 27.483, "lon": 94.580, "hazard": "flood", "why": "Annual Brahmaputra tributary floods"},
+ {"id": "darbhanga", "name": "Darbhanga – Kosi plain (Bihar)", "lat": 26.152, "lon": 85.897, "hazard": "flood", "why": "Recurring Kosi and Bagmati floods"},
+ {"id": "mundakkai", "name": "Mundakkai – Chooralmala, Wayanad (Kerala)", "lat": 11.487, "lon": 76.150, "hazard": "debris", "why": "2024 debris flows (ARES scenario)"},
+ {"id": "rasuwa", "name": "Rasuwagadhi – Bhote Koshi (Nepal)", "lat": 28.265, "lon": 85.372, "hazard": "flood", "why": "2026 Bhote Koshi flood (ARES scenario)"}
+]

@@ -1,12 +1,14 @@
 {
   "name": "ares-planner",
-  "version": "8.0.0",
-  "description": "",
+  "version": "10.0.0",
+  "description": "ARES Response Console v10: aerostat placement planner and mission engine for disaster response in India and Nepal",
   "main": "index.js",
   "scripts": {
     "start": "node server/index.mjs",
-    "test": "node tests/regression.mjs && node tests/feeds.mjs",
-    "ablation": "node tests/ablation.mjs"
+    "test": "node tests/v10_proof.mjs",
+    "ablation": "node tests/ablation.mjs",
+    "test:feeds": "node tests/feeds.mjs",
+    "study": "node tests/v10_phase2.mjs"
   },
   "keywords": [],
   "author": "",
@@ -15,7 +17,8 @@
     "geotiff": "^2.1.3",
     "h3-js": "^4.5.0",
     "leaflet": "^1.9.4",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "highs": "^1.16.0"
   },
   "type": "module"
 }

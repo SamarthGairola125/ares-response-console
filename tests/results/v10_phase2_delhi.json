@@ -1,0 +1,292 @@
+[
+ {
+  "id": "delhi",
+  "cfg": "v9",
+  "modules": 9,
+  "sensing": 7,
+  "cov": 92.8,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 197,
+  "exact": "exact (proven optimal) plan adopted: 7 modules instead of 8 · pre-computed",
+  "alive": null,
+  "clock": null,
+  "truthMoved": null,
+  "est": 550,
+  "truth": 549,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 518,
+  "ms": 6314
+ },
+ {
+  "id": "delhi",
+  "cfg": "order",
+  "modules": 9,
+  "sensing": 7,
+  "cov": 92.8,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 201,
+  "exact": "exact (proven optimal) plan adopted: 7 modules instead of 8 · pre-computed",
+  "alive": {
+   "plan": 475.6,
+   "chosen": 475.7
+  },
+  "clock": {
+   "plan": {
+    "60": 224,
+    "180": 470.2,
+    "360": 477.3,
+    "720": 477.3,
+    "1440": 477.3
+   },
+   "chosen": {
+    "60": 227.3,
+    "180": 470.2,
+    "360": 477.3,
+    "720": 477.3,
+    "1440": 477.3
+   }
+  },
+  "anchors": null,
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 546,
+  "truth": 549,
+  "errPct": -0.6,
+  "inRange": true,
+  "found": 514,
+  "ms": 5866
+ },
+ {
+  "id": "delhi",
+  "cfg": "anchors",
+  "modules": 9,
+  "sensing": 7,
+  "cov": 92.8,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 197,
+  "exact": "exact (proven optimal) plan adopted: 7 modules instead of 8 · pre-computed",
+  "alive": {
+   "plan": 475.6,
+   "chosen": 475.6
+  },
+  "clock": {
+   "plan": {
+    "60": 224,
+    "180": 470.2,
+    "360": 477.3,
+    "720": 477.3,
+    "1440": 477.3
+   },
+   "chosen": {
+    "60": 224,
+    "180": 470.2,
+    "360": 477.3,
+    "720": 477.3,
+    "1440": 477.3
+   }
+  },
+  "anchors": {
+   "count": 6,
+   "of": 9,
+   "bins": 4,
+   "note": null
+  },
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 550,
+  "truth": 549,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 518,
+  "ms": 5830
+ },
+ {
+  "id": "delhi",
+  "cfg": "scan",
+  "modules": 4,
+  "sensing": 3,
+  "cov": 93.8,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 107,
+  "exact": "exact (proven optimal) plan adopted: 3 modules instead of 4",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": {
+   "modulesScanning": 4,
+   "extraCellsPerModule": 289.5,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 559,
+  "truth": 551,
+  "errPct": 1.4,
+  "inRange": true,
+  "found": 533,
+  "ms": 81800
+ },
+ {
+  "id": "delhi",
+  "cfg": "dynamics",
+  "modules": 9,
+  "sensing": 8,
+  "cov": 91.5,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 157,
+  "exact": "greedy is already optimal",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": null,
+  "dynamics": {
+   "people": 114.52751875038953,
+   "hours": 4,
+   "share": 0.2593994150290162,
+   "type": "earthquake",
+   "truthMoved": null
+  },
+  "truthMoved": 91,
+  "est": 550,
+  "truth": 549,
+  "errPct": 0.1,
+  "inRange": true,
+  "found": 517,
+  "ms": 67495
+ },
+ {
+  "id": "delhi",
+  "cfg": "rec10",
+  "modules": 4,
+  "sensing": 3,
+  "cov": 93.8,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 107,
+  "exact": "exact (proven optimal) plan adopted: 3 modules instead of 4",
+  "alive": {
+   "plan": 482.1,
+   "chosen": 482.2
+  },
+  "clock": {
+   "plan": {
+    "60": 385.2,
+    "180": 483.4,
+    "360": 483.4,
+    "720": 483.4,
+    "1440": 483.4
+   },
+   "chosen": {
+    "60": 385.5,
+    "180": 483.4,
+    "360": 483.4,
+    "720": 483.4,
+    "1440": 483.4
+   }
+  },
+  "anchors": {
+   "count": 3,
+   "of": 4,
+   "bins": 4,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 4,
+   "extraCellsPerModule": 289.5,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 560,
+  "truth": 551,
+  "errPct": 1.6,
+  "inRange": true,
+  "found": 534,
+  "ms": 79080
+ },
+ {
+  "id": "delhi",
+  "cfg": "all10",
+  "modules": 4,
+  "sensing": 3,
+  "cov": 93.4,
+  "hoursHeld": 100,
+  "met": true,
+  "lastUp": 101,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 480.5,
+   "chosen": 480.5
+  },
+  "clock": {
+   "plan": {
+    "60": 396.6,
+    "180": 481.7,
+    "360": 481.7,
+    "720": 481.7,
+    "1440": 481.7
+   },
+   "chosen": {
+    "60": 375,
+    "180": 481.7,
+    "360": 481.7,
+    "720": 481.7,
+    "1440": 481.7
+   }
+  },
+  "anchors": {
+   "count": 2,
+   "of": 4,
+   "bins": 4,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 4,
+   "extraCellsPerModule": 268.5,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": {
+   "people": 114.52751875038953,
+   "hours": 4,
+   "share": 0.2593994150290162,
+   "type": "earthquake",
+   "truthMoved": null
+  },
+  "truthMoved": 91,
+  "est": 551,
+  "truth": 545,
+  "errPct": 1,
+  "inRange": true,
+  "found": 526,
+  "ms": 80451
+ }
+]

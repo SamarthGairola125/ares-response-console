@@ -2,7 +2,7 @@
    map layers and the deployment-order file. The same code path serves LIVE (now) and REPLAY (a past event date). */
 import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import crypto from 'crypto'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 import { nearIncidents } from './feeds/alerts.mjs'; import { weatherWindow } from './feeds/weather.mjs'; import { imageryContext } from './feeds/imagery.mjs';
-import { routesFrom } from './feeds/routing.mjs'; import { airports } from './feeds/airports.mjs'; import { aircraft, gnss, radarNow, obstructionNotice } from './feeds/tracking.mjs';
+import { routesFrom } from './feeds/routing.mjs'; import { airports } from './feeds/airports.mjs'; import { aircraft, gnss, radarNow, obstructionNotice } from './feeds/tracking.mjs'; import { hazardEvidence } from './feeds/hazard.mjs';
 const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { loadARES, useLocalData } = require('../core/load.cjs'); useLocalData(path.join(ROOT, 'data/packs'));
 export const A = loadARES(); const C = A.core, PK = A.pack, L = A.live;
@@ -38,6 +38,8 @@ export async function plan({ scenario, mode = 'replay', time, use = {}, zones = 
   else { if (useAll.aircraft) status.aircraft = { state: 'n/a', note: 'live only — no free archive of past aircraft positions' }; if (useAll.radar) status.radar = { state: 'n/a', note: 'live only — radar frames are kept for 2 hours' }; }
   if (useAll.popfusion) { const alt = readB64(path.join(ROOT, 'data/packs', sc.id, 'population/hrsl_belief.f32.b64.txt'), 'f32'); if (alt && !sc.live) { ctx.popAlt = { cells: alt, source: 'Meta/CIESIN HRSL v1.5' }; status.popfusion = { state: 'ok', source: 'Meta HRSL v1.5 (COG, AWS open data)' }; } else status.popfusion = { state: 'n/a', note: sc.live ? 'live packs already use HRSL' : 'HRSL layer not built for this pack' }; }
   // pass 1 (no routing) chooses the sites; pass 2 adds real travel times for the chosen sites
+  log('Hazard evidence…'); const hzEv = await step('hazard evidence', true, () => hazardEvidence({ lat: sc.lat, lon: sc.lon, time: eventTime, mode, hazard: sc.hazard || (P.aoi && P.aoi.hazard) }));
+  if (useAll.exact) await A.v9.solver(); // v9: the exact solver runs inside planning (synchronously)
   log('Planning…'); let out = L.planPre(sc, params, PK.build(sc, P), ctx);
   if (useAll.routing) {
     const { T, M } = out, icpLL = L.toLL(sc, M.icp[0], M.icp[1]);
@@ -48,6 +50,7 @@ export async function plan({ scenario, mode = 'replay', time, use = {}, zones = 
   }
   // independent evidence (Nepal: GEV / GeoPera Bhote Koshi points)
   const evF = path.join(ROOT, 'data/evidence/bhote-koshi-2026.json'); if (sc.id === 'nepal' && fs.existsSync(evF)) { const ev = JSON.parse(fs.readFileSync(evF, 'utf8')); out.evidence = { meta: { event: ev.event, license: ev.license, caveat: ev.caveat, sources: ev.sources }, points: L.evidenceCheck(out, ev.points) }; }
+  out.hazardEvidence = hzEv; if (useAll.bound) { try { await A.v9.bound(out, { mipTime: 60 }); } catch (e) { status.bound = { state: 'error', note: e.message }; } }
   const order = L.deploymentOrder(out, { mode, eventTime, inputs: status }); order.obstruction_notice = obstructionNotice(order);
   const id = crypto.randomBytes(5).toString('hex'), result = summarise(out, { id, mode, eventTime, status, order, ms: Date.now() - t0, ctx });
   RUNS.set(id, { out, order, result }); if (RUNS.size > 20) RUNS.delete(RUNS.keys().next().value);

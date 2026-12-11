@@ -118,7 +118,8 @@ function coverCellsW(T, B, sites, p, E, shadow, cond, F, opt = {}) {
     }
     sp[j] = { c: Int32Array.from(bc), p: Float32Array.from(bp) };
   }
-  return { sp, info, dense: false };
+  const res = { sp, info, dense: false }; if (A.live.hooks && A.live.hooks.coverOne) A.live.hooks.coverOne(res, { T, B, sites, p, E, shadow, cond, F }); // v10: hook (none = v8)
+  return res;
 }
 
 /* greedy weighted set cover over (site, height) candidates; choosing a site at one height removes its other heights */
@@ -259,6 +260,7 @@ function planPre(sc, pIn, built, ctx = {}) {
   const H = use.heights ? F.heights.filter(h => h <= F.maxTether) : [p.h];
   const BINS = (use.robust && wxC) ? wxC.bins.map(b => ({ w: b.w, cond: b.cond, hours: b.hours, hold: b.cond.hold })) : [{ w: 1, cond, hours: wxC ? wxC.hours.map((_, i) => i) : [], hold: false }];
   const spsB = BINS.map(bn => H.map(h => { const ph = Object.assign({}, p, { h }); return (!bn.cond && h === p.h ? Mo.coverCells(T, B, SS.sites, ph, E, shadow) : coverCellsW(T, B, SS.sites, ph, E, shadow, bn.cond, F)); }));
+  if (A.live.hooks && A.live.hooks.coverage) A.live.hooks.coverage(spsB, { T, B, sites: SS.sites, p, E, shadow, BINS, H, F, M, sc }); // v10: hook (none = v8)
   out.cc = spsB[0][Math.max(0, H.indexOf(p.h))]; if (!out.cc.sp) out.cc = { sp: spsB[0][0].sp };
   const sps = spsB[0].map(x => x.sp), spsAll = spsB.map(r => r.map(x => x.sp)), hiBase = Math.max(0, H.indexOf(p.h));
   const perSite = SS.sites.map((_, j) => sps[use.heights ? sps.length - 1 : 0][j].c.length);
@@ -281,11 +283,11 @@ function planPre(sc, pIn, built, ctx = {}) {
   let sol, set, full, fair = null, pairs;
   if (!multi) {
     const sp = sps[0];
-    full = Mo.greedy(sp, SS.sites.length, B.N, wk.w, wk.kq, wk.W, 0.999, p.Kmax + 10);
+    full = ((A.live.hooks && A.live.hooks.greedy) || Mo.greedy)(sp, SS.sites.length, B.N, wk.w, wk.kq, wk.W, 0.999, p.Kmax + 10); // v9: hook for the exact solver (none = v8)
     let nSol = full.steps.findIndex(s => s.cov >= tEff); nSol = nSol < 0 ? Math.min(p.Kmax, full.steps.length) : Math.min(nSol + 1, p.Kmax);
     sol = full.steps.slice(0, nSol).map(s => Object.assign({ hi: 0 }, s)); set = sol.map(s => s.site);
   } else {
-    full = greedyMulti(spsAll, BINS.map(b => b.hold ? 0 : b.w), SS.sites.length, B.N, wk.w, wk.kq, wk.W, 0.999, p.Kmax + 10);
+    full = ((A.live.hooks && A.live.hooks.greedyMulti) || greedyMulti)(spsAll, BINS.map(b => b.hold ? 0 : b.w), SS.sites.length, B.N, wk.w, wk.kq, wk.W, 0.999, p.Kmax + 10); // v9: hook (none = v8)
     let nSol = full.steps.findIndex(s => shareMet(s.per) >= holdShare - 1e-9); nSol = nSol < 0 ? Math.min(p.Kmax, full.steps.length) : Math.min(nSol + 1, p.Kmax);
     sol = full.steps.slice(0, nSol); set = sol.map(s => s.site);
   }
@@ -304,6 +306,7 @@ function planPre(sc, pIn, built, ctx = {}) {
     const fr = evalPairs(pairs).frac; fair = (fair || []).concat(ST.map(s => { let got = 0; for (const c of s.cells) got += B.lam[c] * fr[c]; return { name: s.name, kind: s.kind, need: s.need, share: got / s.need, unreachable: false }; }));
     fair.added = added;
   }
+  if (A.live.hooks && A.live.hooks.order) { const r = A.live.hooks.order({ out, sol, SS, H, T, M, sc, F, ctx, p, spsAll, BINS, wk, B, E, shadow }); if (r) { sol = r; set = sol.map(s => s.site); pairs = sol.map(s => [s.hi, s.site]); } } // v10: hook (none = v8)
   let best1 = 0; for (const S of sps) for (let j = 0; j < SS.sites.length; j++) { let g = 0; const L = S[j].c; for (let t = 0; t < L.length; t++) g += wk.w[L[t]] / wk.kq[L[t]]; best1 = Math.max(best1, g); }
   const lb = best1 > 0 ? Math.ceil(tEff * wk.W / best1) : null;
   const ccBase = { sp: sps[use.heights ? hiBase : 0], cov: out.cc.cov, pd: out.cc.pd, dense: out.cc.dense };
@@ -430,7 +433,7 @@ function deploymentOrder(out, meta = {}) {
     boundary: 'Planning ends here: modules are raised and powered. Sensing, belief update and handover run on the hardware / ground station.' };
 }
 function toGeoJSON(order) { return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { kind: 'command_post' }, geometry: { type: 'Point', coordinates: [order.command_post.lon, order.command_post.lat] } }].concat(order.modules.map(m => ({ type: 'Feature', properties: { id: m.id, role: m.role, height_m: m.height_m, team: m.team, eta_min: m.eta_min, sequence: m.sequence }, geometry: { type: 'Point', coordinates: [m.tether_point.lon, m.tether_point.lat] } }))) }; }
-function toKML(order) { const pm = order.modules.map(m => `<Placemark><name>${m.id} (${m.height_m} m)</name><description>Team ${m.team}, ETA ${m.eta_min} min, step ${m.sequence}</description><Point><coordinates>${m.tether_point.lon},${m.tether_point.lat},0</coordinates></Point></Placemark>`).join(''); return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>ARES deployment ${order.incident.id}</name><Placemark><name>Command post</name><Point><coordinates>${order.command_post.lon},${order.command_post.lat},0</coordinates></Point></Placemark>${pm}</Document></kml>`; }
+function toKML(order) { const pm = order.modules.map(m => `<Placemark><name>${m.id} (${m.height_m} m)</name><description>Team ${m.team}, ETA ${m.eta_min} min, step ${m.sequence}</description><Point><coordinates>${m.tether_point.lon},${m.tether_point.lat},0</coordinates></Point></Placemark>`).join(''); return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>ARES deployment ${order.incident.id}</name>${order.v9 && order.v9.switches_on && order.v9.switches_on.length && order.v9.placement ? `<description>${String(order.v9.placement.method).replace(/[<&]/g, '')}${order.v9.bound && order.v9.bound.note ? ' · ' + String(order.v9.bound.note).replace(/[<&]/g, '') : ''}</description>` : ''}<Placemark><name>Command post</name><Point><coordinates>${order.command_post.lon},${order.command_post.lat},0</coordinates></Point></Placemark>${pm}</Document></kml>`; }
 function toCSV(order) { const h = 'sequence,id,role,lat,lon,height_m,effective_height_m,team,eta_min,raise_at,link_margin_db,parent,travel_km,travel_method'; return [h].concat(order.modules.map(m => [m.sequence, m.id, m.role, m.tether_point.lat, m.tether_point.lon, m.height_m, m.effective_height_m, m.team, m.eta_min, m.raise_at || '', m.radio.link_margin_db ?? '', m.radio.parent, m.travel.km ?? '', '"' + m.travel.method + '"'].join(','))).join('\n'); }
 
 /* ---------- validation against independent evidence (e.g. GEV / GeoPera Bhote Koshi points) ---------- */
@@ -442,5 +445,5 @@ function evidenceCheck(out, points) {
     let covered = fr[c] > 0; return { id: pt.id, title: pt.title, x, y, inHazard: !!(M.hazMask && M.hazMask[k]), within150mOfHazard: nearHaz, covered, coveredTimeShare: +(+fr[c]).toFixed(2), beliefPrio: B.prio[c], lam: B.lam[c] }; }).filter(Boolean);
 }
 
-A.live = { FACTORS, OFF, ALL, REC, FLEET, runFull, senseH, conditions, tether, exposure, coverCellsW, greedyGroups, covOfPairs, planPre, deploymentOrder, toGeoJSON, toKML, toCSV, evidenceCheck, toXY, toLL, airspaceZones, occupancyFactor };
+A.live = { FACTORS, OFF, ALL, REC, FLEET, greedyMulti, hooks: null, runFull, coverCellsWv10: coverCellsW, senseH, conditions, tether, exposure, coverCellsW, greedyGroups, covOfPairs, planPre, deploymentOrder, toGeoJSON, toKML, toCSV, evidenceCheck, toXY, toLL, airspaceZones, occupancyFactor };
 })(window.ARES);

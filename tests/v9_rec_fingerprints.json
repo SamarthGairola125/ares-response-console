@@ -1,0 +1,67 @@
+{
+ "dehradun": {
+  "nodes": "1f6ecf95fa006325",
+  "opt": "e27e03b332578640",
+  "share": 0.8399999999999999,
+  "gp2": "03cfe9f60f250a24",
+  "est": 267.313044,
+  "ci": [
+   256.444809,
+   278.181279
+  ],
+  "detBy": "e61fbbbe0c27e48f",
+  "sectors": "8970faa9669884e8"
+ },
+ "wayanad": {
+  "nodes": "89dc0c3c166dddd4",
+  "opt": "c928ef131925ef7d",
+  "share": 1,
+  "gp2": "c2ba48842e776aa8",
+  "est": 415.893704,
+  "ci": [
+   363.986365,
+   467.801043
+  ],
+  "detBy": "3ce97d8fded125d3",
+  "sectors": "80442c4554e6939f"
+ },
+ "assam": {
+  "nodes": "d94fd47aa8f9d19d",
+  "opt": "be56c7e044c7c2c3",
+  "share": 0,
+  "gp2": "5ac5eb66db2e86e2",
+  "est": 691.259559,
+  "ci": [
+   649.712182,
+   732.806937
+  ],
+  "detBy": "6bbd002bccbda167",
+  "sectors": "7b37e82238fefbdf"
+ },
+ "delhi": {
+  "nodes": "7a3f603dd22925fc",
+  "opt": "3207aa198c64ffb8",
+  "share": 1,
+  "gp2": "077c8dafabdd3e39",
+  "est": 549.619396,
+  "ci": [
+   537.104629,
+   562.134163
+  ],
+  "detBy": "ed69c8508c48b56e",
+  "sectors": "65798806032c3e64"
+ },
+ "nepal": {
+  "nodes": "bbf0a44a00de5513",
+  "opt": "158c7fe79967f9f1",
+  "share": 1,
+  "gp2": "544b85c9ed4fd001",
+  "est": 405.835081,
+  "ci": [
+   392.289088,
+   419.381074
+  ],
+  "detBy": "1608b8684ca6b338",
+  "sectors": "cff1f85812bbee85"
+ }
+}

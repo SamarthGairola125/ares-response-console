@@ -1,0 +1,292 @@
+[
+ {
+  "id": "dehradun",
+  "cfg": "v9",
+  "modules": 17,
+  "sensing": 17,
+  "cov": 83.2,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 335,
+  "exact": "exact (proven optimal) plan adopted: 17 modules meet the target; greedy did not meet it with 24 · pre-computed",
+  "alive": null,
+  "clock": null,
+  "truthMoved": null,
+  "est": 267,
+  "truth": 256,
+  "errPct": 4.4,
+  "inRange": false,
+  "found": 200,
+  "ms": 1623
+ },
+ {
+  "id": "dehradun",
+  "cfg": "order",
+  "modules": 17,
+  "sensing": 17,
+  "cov": 83.2,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 348,
+  "exact": "exact (proven optimal) plan adopted: 17 modules meet the target; greedy did not meet it with 24 · pre-computed",
+  "alive": {
+   "plan": 185.8,
+   "chosen": 185.8
+  },
+  "clock": {
+   "plan": {
+    "60": 100.7,
+    "180": 163.1,
+    "360": 189.3,
+    "720": 189.3,
+    "1440": 189.3
+   },
+   "chosen": {
+    "60": 68,
+    "180": 153.4,
+    "360": 189.3,
+    "720": 189.3,
+    "1440": 189.3
+   }
+  },
+  "anchors": null,
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 270,
+  "truth": 256,
+  "errPct": 5.6,
+  "inRange": false,
+  "found": 203,
+  "ms": 1897
+ },
+ {
+  "id": "dehradun",
+  "cfg": "anchors",
+  "modules": 17,
+  "sensing": 17,
+  "cov": 83.2,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 342,
+  "exact": "exact (proven optimal) plan adopted: 17 modules meet the target; greedy did not meet it with 24 · pre-computed",
+  "alive": {
+   "plan": 185.8,
+   "chosen": 183.8
+  },
+  "clock": {
+   "plan": {
+    "60": 100.7,
+    "180": 163.1,
+    "360": 189.3,
+    "720": 189.3,
+    "1440": 189.3
+   },
+   "chosen": {
+    "60": 68,
+    "180": 127.9,
+    "360": 189.3,
+    "720": 189.3,
+    "1440": 189.3
+   }
+  },
+  "anchors": {
+   "count": 13,
+   "of": 17,
+   "bins": 11,
+   "note": null
+  },
+  "scan": null,
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 269,
+  "truth": 256,
+  "errPct": 5.2,
+  "inRange": false,
+  "found": 202,
+  "ms": 1364
+ },
+ {
+  "id": "dehradun",
+  "cfg": "scan",
+  "modules": 5,
+  "sensing": 5,
+  "cov": 83.3,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 101,
+  "exact": "greedy is already optimal",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": {
+   "modulesScanning": 5,
+   "extraCellsPerModule": 21.2,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 291,
+  "truth": 257,
+  "errPct": 13.1,
+  "inRange": false,
+  "found": 217,
+  "ms": 15953
+ },
+ {
+  "id": "dehradun",
+  "cfg": "dynamics",
+  "modules": 24,
+  "sensing": 24,
+  "cov": 83.6,
+  "hoursHeld": 72,
+  "met": false,
+  "lastUp": 458,
+  "exact": "fleet-limited: target needs 25 modules; exact best 24-module plan adopted (time-weighted cover 83.6 % vs greedy 81.5 %, hours met 72 % vs 0 %)",
+  "alive": null,
+  "clock": null,
+  "anchors": null,
+  "scan": null,
+  "dynamics": {
+   "people": 46.129437265538556,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 34,
+  "est": 260,
+  "truth": 252,
+  "errPct": 3.1,
+  "inRange": true,
+  "found": 208,
+  "ms": 51772
+ },
+ {
+  "id": "dehradun",
+  "cfg": "rec10",
+  "modules": 5,
+  "sensing": 5,
+  "cov": 83.3,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 101,
+  "exact": "greedy is already optimal",
+  "alive": {
+   "plan": 187.4,
+   "chosen": 187.4
+  },
+  "clock": {
+   "plan": {
+    "60": 113.2,
+    "180": 189.5,
+    "360": 189.5,
+    "720": 189.5,
+    "1440": 189.5
+   },
+   "chosen": {
+    "60": 113.2,
+    "180": 189.5,
+    "360": 189.5,
+    "720": 189.5,
+    "1440": 189.5
+   }
+  },
+  "anchors": {
+   "count": 3,
+   "of": 5,
+   "bins": 11,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 5,
+   "extraCellsPerModule": 21.2,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": null,
+  "truthMoved": null,
+  "est": 291,
+  "truth": 257,
+  "errPct": 13.1,
+  "inRange": false,
+  "found": 217,
+  "ms": 12247
+ },
+ {
+  "id": "dehradun",
+  "cfg": "all10",
+  "modules": 6,
+  "sensing": 6,
+  "cov": 83.1,
+  "hoursHeld": 84,
+  "met": true,
+  "lastUp": 125,
+  "exact": "exact (proven optimal) plan adopted: 6 modules instead of 8",
+  "alive": {
+   "plan": 187.7,
+   "chosen": 187.7
+  },
+  "clock": {
+   "plan": {
+    "60": 104.2,
+    "180": 190,
+    "360": 190,
+    "720": 190,
+    "1440": 190
+   },
+   "chosen": {
+    "60": 94,
+    "180": 190,
+    "360": 190,
+    "720": 190,
+    "1440": 190
+   }
+  },
+  "anchors": {
+   "count": 3,
+   "of": 6,
+   "bins": 11,
+   "note": null
+  },
+  "scan": {
+   "modulesScanning": 6,
+   "extraCellsPerModule": 23,
+   "cfg": {
+    "fovDeg": 40,
+    "px": 1280,
+    "dwellS": 3,
+    "revisitMin": 10,
+    "maxTiltDeg": 75,
+    "rMaxM": 3000
+   }
+  },
+  "dynamics": {
+   "people": 46.129437265538556,
+   "hours": 4,
+   "share": 0.34586588670535495,
+   "type": "debris",
+   "truthMoved": null
+  },
+  "truthMoved": 34,
+  "est": 267,
+  "truth": 256,
+  "errPct": 4.5,
+  "inRange": false,
+  "found": 196,
+  "ms": 12044
+ }
+]

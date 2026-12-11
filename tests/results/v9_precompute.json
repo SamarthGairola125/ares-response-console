@@ -1,0 +1,82 @@
+[
+ {
+  "scenario": "dehradun",
+  "preset": "recommended",
+  "status": "exact (proven optimal) plan adopted: 17 modules meet the target; greedy did not meet it with 24 · pre-computed",
+  "adopted": true,
+  "key": "a6c47d5d-11-497",
+  "ms": 1564
+ },
+ {
+  "scenario": "wayanad",
+  "preset": "recommended",
+  "status": "greedy is already optimal: 2 modules proven to be the fewest · pre-computed",
+  "adopted": false,
+  "key": "ad99693a-5-570",
+  "ms": 1228
+ },
+ {
+  "scenario": "assam",
+  "preset": "recommended",
+  "status": "fleet-limited: target needs 56+ modules; exact best 26-module plan adopted (time-weighted cover 51.3 % vs greedy 50.8 %, hours met 0 % vs 0 %)",
+  "adopted": true,
+  "key": "452b87e1-14-590",
+  "ms": 69935
+ },
+ {
+  "scenario": "delhi",
+  "preset": "recommended",
+  "status": "exact (proven optimal) plan adopted: 7 modules instead of 8 · pre-computed",
+  "adopted": true,
+  "key": "84b63eda-4-432",
+  "ms": 5679
+ },
+ {
+  "scenario": "nepal",
+  "preset": "recommended",
+  "status": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+  "adopted": false,
+  "key": "34a1e668-7-161",
+  "ms": 1125
+ },
+ {
+  "scenario": "dehradun",
+  "preset": "baseline_exact",
+  "status": "exact (proven optimal) plan adopted: 8 modules instead of 9 · pre-computed",
+  "adopted": true,
+  "key": "136d47c5-1-532",
+  "ms": 476
+ },
+ {
+  "scenario": "wayanad",
+  "preset": "baseline_exact",
+  "status": "greedy is already optimal: 1 modules proven to be the fewest · pre-computed",
+  "adopted": false,
+  "key": "0c677603-1-570",
+  "ms": 349
+ },
+ {
+  "scenario": "assam",
+  "preset": "baseline_exact",
+  "status": "fleet-limited: target needs 38 modules; exact best 26-module plan adopted (covers 83.8 % vs greedy 81.8 %)",
+  "adopted": true,
+  "key": "999382ff-1-590",
+  "ms": 5146
+ },
+ {
+  "scenario": "delhi",
+  "preset": "baseline_exact",
+  "status": "exact (proven optimal) plan adopted: 5 modules instead of 6 · pre-computed",
+  "adopted": true,
+  "key": "f9a10bf8-1-432",
+  "ms": 795
+ },
+ {
+  "scenario": "nepal",
+  "preset": "baseline_exact",
+  "status": "greedy is already optimal: 3 modules proven to be the fewest · pre-computed",
+  "adopted": false,
+  "key": "39615d57-1-161",
+  "ms": 377
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "assam",
+  "key": "000",
+  "q": 7.25,
+  "coverageCalibrated": 0.95,
+  "coverageV7rule": 0,
+  "meanBiasTest": 10.9,
+  "meanHalfWidthPct": 13.5
+ },
+ {
+  "id": "assam",
+  "key": "111",
+  "q": 3.63,
+  "coverageCalibrated": 0.95,
+  "coverageV7rule": 0.3,
+  "meanBiasTest": 4,
+  "meanHalfWidthPct": 7
+ },
+ {
+  "id": "dehradun",
+  "key": "000",
+  "q": 8.11,
+  "coverageCalibrated": 0.85,
+  "coverageV7rule": 0.2,
+  "meanBiasTest": -12.6,
+  "meanHalfWidthPct": 20.3
+ },
+ {
+  "id": "dehradun",
+  "key": "111",
+  "q": 1.48,
+  "coverageCalibrated": 0.9,
+  "coverageV7rule": 0.9,
+  "meanBiasTest": 1.3,
+  "meanHalfWidthPct": 4.6
+ },
+ {
+  "id": "delhi",
+  "key": "000",
+  "q": 1.74,
+  "coverageCalibrated": 1,
+  "coverageV7rule": 1,
+  "meanBiasTest": 1.9,
+  "meanHalfWidthPct": 3.8
+ },
+ {
+  "id": "delhi",
+  "key": "111",
+  "q": 1.04,
+  "coverageCalibrated": 0.95,
+  "coverageV7rule": 1,
+  "meanBiasTest": -0.8,
+  "meanHalfWidthPct": 2.3
+ },
+ {
+  "id": "nepal",
+  "key": "000",
+  "q": 2.55,
+  "coverageCalibrated": 0.9,
+  "coverageV7rule": 0.55,
+  "meanBiasTest": -5.9,
+  "meanHalfWidthPct": 9.7
+ },
+ {
+  "id": "nepal",
+  "key": "111",
+  "q": 0.88,
+  "coverageCalibrated": 0.8,
+  "coverageV7rule": 1,
+  "meanBiasTest": -0.2,
+  "meanHalfWidthPct": 3.3
+ },
+ {
+  "id": "wayanad",
+  "key": "000",
+  "q": 5.09,
+  "coverageCalibrated": 0.9,
+  "coverageV7rule": 0,
+  "meanBiasTest": 30.6,
+  "meanHalfWidthPct": 36.9
+ },
+ {
+  "id": "wayanad",
+  "key": "111",
+  "q": 3.21,
+  "coverageCalibrated": 1,
+  "coverageV7rule": 0.55,
+  "meanBiasTest": -5.4,
+  "meanHalfWidthPct": 11.9
+ }
+]

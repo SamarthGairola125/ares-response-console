@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARES crew · deployment</title>
+<meta name="claude:search" content="A phone page for field crews raising tethered aerostat modules: each module's tether point, the way there, a pre-raise checklist, status buttons and backup sites. Status goes to the ARES engine or is kept offline and sent by SMS. Like a field-service work order app.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eceef1;--panel:#f6f7f9;--panel-2:#e8ebef;--ink:#15181d;--muted:#545d68;--line:#d6dbe1;--line-2:#e5e8ec;--accent:#e0561f;--accent-soft:#fdeadf;--comm:#2563c4;--ok:#2f8a55;--crit:#c92a2a;--amber:#b7861c;--f-ui:'IBM Plex Sans',system-ui,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1013;--panel:#14181d;--panel-2:#1b2026;--ink:#e6eaee;--muted:#a0a9b3;--line:#2a3139;--line-2:#222930;--accent:#ff7a3d;--accent-soft:#3a2216;--comm:#6aa3ff;--ok:#4cc27f;--crit:#ff6b5e;--amber:#f2b632}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-ui)}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--comm);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+header h1{font-size:17px;margin:0;font-weight:600}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+select,.btn{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn{text-decoration:none;color:var(--ink)}a.btn{color:var(--ink)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.up{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.bad{border-color:var(--crit);color:var(--crit)}
+main{max-width:720px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{margin:0;font-size:20px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.card h2 small{font-size:13px;color:var(--muted);font-weight:400}
+.st{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.st.up{border-color:var(--ok);color:var(--ok)}.st.go{border-color:var(--comm);color:var(--comm)}.st.bad{border-color:var(--crit);color:var(--crit)}
+.where{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:10px 0}
+.dir{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}.dir small{font-size:14px;color:var(--muted);font-weight:400}
+.arrow{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}.arrow svg{transition:transform .3s}
+.mono{font-family:var(--f-mono);font-size:13.5px}.muted{color:var(--muted);font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+details{margin-top:10px;border-top:1px solid var(--line-2);padding-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.chk label{display:flex;gap:10px;align-items:center;min-height:40px}.chk input{width:22px;height:22px;accent-color:var(--ok)}
+.bk{display:grid;gap:8px;margin-top:8px}.bk div{border:1px solid var(--line-2);border-radius:10px;padding:10px}
+.note{border-left:3px solid var(--amber);padding:8px 12px;background:var(--panel);border-radius:8px;font-size:14px}.note.err{border-left-color:var(--crit)}
+.queue{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">ARES crew</h1><p id="sub">Open this page from the deployment order's crew link or QR code.</p>
+  <div class="bar"><label for="team" class="muted">My team</label><select id="team"></select><span class="queue" id="queue"></span></div>
+</header>
+<main id="main"><div class="note">No deployment order in this link. Ask the command post for the crew QR code.</div></main>
+<script>
+{
+'use strict';
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+let O = null; try { const m = location.hash.match(/o=([A-Za-z0-9_-]+)/); if (m) O = dec(m[1]); } catch (e) { O = null; }
+const KEY = O ? 'ares-crew-' + O.i : null, S = KEY ? store.get(KEY, { status: {}, checks: {}, queue: [], team: null }) : null;
+const CHECKS = ['Tether anchor set and checked', 'Helium and fill line ready', 'Payload powered (camera, radar, radio)', 'Radio link to the command post checked', 'Airspace notice confirmed with the command post'];
+const STATUS = [['travelling', 'Travelling'], ['arrived', 'Arrived'], ['inflating', 'Inflating'], ['up', 'Module up']];
+let pos = null, heading = null, engineOK = null; const openD = new Set(); // keep open sections open across redraws
+
+if (O) {
+  const mods = O.m.map(r => ({ id: r[0], lat: r[1], lon: r[2], h: r[3], team: r[4], eta: r[5], seq: r[6], relay: !!r[7], backups: (r[8] || []).map(b => ({ lat: b[0], lon: b[1], loss: b[2] })) }));
+  const teams = [...new Set(mods.map(m => m.team))].sort();
+  $('#title').textContent = O.n || 'ARES deployment'; $('#sub').textContent = `${O.i}${O.mi ? ' · mission ' + O.mi : ''} · ${mods.length} modules · command post ${O.cp[0].toFixed(4)}, ${O.cp[1].toFixed(4)}`;
+  $('#team').innerHTML = teams.map(t => `<option ${S.team === t ? 'selected' : ''}>${esc(t)}</option>`).join('') + `<option value="*" ${S.team === '*' ? 'selected' : ''}>All teams</option>`;
+  if (!S.team) S.team = teams[0]; $('#team').onchange = e => { S.team = e.target.value; store.set(KEY, S); render(); };
+  const dist = (a, b, c, d) => { const R = 6371e3, r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+  const bear = (a, b, c, d) => { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+  const fmtD = m => m < 1000 ? Math.round(m) + '<small> m</small>' : (m / 1000).toFixed(1) + '<small> km</small>';
+  function render() {
+    const list = mods.filter(m => S.team === '*' || m.team === S.team).sort((a, b) => a.seq - b.seq);
+    $('#main').innerHTML = (engineOK === false ? '<div class="note">Status is kept on this phone and sent when the engine is reachable. You can also send it by SMS from each module.</div>' : '') + list.map(m => {
+      const s = S.status[m.id] || {}, tgt = s.backup != null && m.backups[s.backup] ? m.backups[s.backup] : m, d = pos ? dist(pos.lat, pos.lon, tgt.lat, tgt.lon) : null, b = pos ? bear(pos.lat, pos.lon, tgt.lat, tgt.lon) : null, rot = b != null ? b - (heading || 0) : 0;
+      const cls = s.st === 'up' ? 'up' : s.st === 'unusable' ? 'bad' : s.st ? 'go' : '', label = s.st ? (STATUS.find(x => x[0] === s.st) || [0, s.st === 'unusable' ? 'Site unusable' : s.st])[1] : 'Not started';
+      const nav = `https://www.google.com/maps/dir/?api=1&destination=${tgt.lat},${tgt.lon}`, sms = `ARES ${O.i} ${m.id} ${s.st ? s.st.toUpperCase() : 'PLANNED'}${s.backup != null ? ' BACKUP' + (s.backup + 1) : ''} ${new Date().toTimeString().slice(0, 5)}`;
+      return `<section class="card" aria-labelledby="h-${esc(m.id)}"><h2 id="h-${esc(m.id)}">${esc(m.id)} <small>step ${m.seq} · ${m.relay ? 'relay' : 'camera'} · ${m.h} m tether · planned up T+${m.eta} min</small></h2> <span class="st ${cls}">${esc(label)}${s.at ? ' · ' + esc(s.at.slice(11, 16)) : ''}</span>
+        <div class="where"><div><div class="dir">${d != null ? fmtD(d) : '—'}</div><div class="mono">${tgt.lat.toFixed(5)}, ${tgt.lon.toFixed(5)}${s.backup != null ? ' (backup ' + (s.backup + 1) + ')' : ''}</div></div><div class="arrow" aria-label="${b != null ? 'Direction ' + Math.round(b) + '°' : 'Direction unknown'}"><svg width="28" height="28" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><path d="M12 2l7 18-7-4-7 4z" fill="var(--accent)"/></svg></div></div>
+        <div class="acts">${STATUS.map(([k, t]) => `<button class="btn ${k === 'up' ? 'up' : ''}" data-m="${esc(m.id)}" data-s="${k}">${t}</button>`).join('')}<a class="btn" href="${nav}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Navigate</a><button class="btn bad" data-m="${esc(m.id)}" data-s="unusable">Site unusable</button></div>
+        <details data-d="bk-${esc(m.id)}" ${s.st === 'unusable' || openD.has('bk-' + m.id) ? 'open' : ''}><summary>Backup sites (${m.backups.length})</summary>${m.backups.length ? `<div class="bk">${m.backups.map((k, i) => `<div><b>Backup ${i + 1}</b> · ${k.lat.toFixed(5)}, ${k.lon.toFixed(5)} · loses ${k.loss} % coverage<div class="acts"><button class="btn" data-m="${esc(m.id)}" data-b="${i}">Use backup ${i + 1}</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${k.lat},${k.lon}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Navigate</a></div></div>`).join('')}</div>` : '<p class="muted">No backup site in this link. Call the command post.</p>'}</details>
+        <details data-d="ck-${esc(m.id)}" ${openD.has('ck-' + m.id) ? 'open' : ''}><summary>Checklist before raising</summary><div class="chk">${CHECKS.map((c, i) => `<label><input type="checkbox" data-m="${esc(m.id)}" data-c="${i}" ${(S.checks[m.id] || [])[i] ? 'checked' : ''}>${esc(c)}</label>`).join('')}</div></details>
+        <details data-d="sm-${esc(m.id)}" ${openD.has('sm-' + m.id) ? 'open' : ''}><summary>Send by SMS</summary><p class="mono">${esc(sms)}</p><p class="muted">Copy this text to the command post number if the engine cannot be reached.</p><button class="btn" data-copy="${esc(sms)}">Copy text</button></details></section>`; }).join('');
+    $('#queue').textContent = S.queue.length ? `${S.queue.length} update${S.queue.length > 1 ? 's' : ''} waiting to send` : (engineOK ? 'Engine connected' : '');
+    document.querySelectorAll('details[data-d]').forEach(el => el.ontoggle = () => { if (el.open) openD.add(el.dataset.d); else openD.delete(el.dataset.d); });
+    document.querySelectorAll('[data-s]').forEach(el => el.onclick = () => setStatus(el.dataset.m, el.dataset.s));
+    document.querySelectorAll('[data-b]').forEach(el => el.onclick = () => { const s = S.status[el.dataset.m] = S.status[el.dataset.m] || {}; s.backup = +el.dataset.b; queue({ module: el.dataset.m, status: 'backup', backup: +el.dataset.b }); store.set(KEY, S); render(); });
+    document.querySelectorAll('[data-c]').forEach(el => el.onchange = () => { const a = S.checks[el.dataset.m] = S.checks[el.dataset.m] || []; a[+el.dataset.c] = el.checked; store.set(KEY, S); });
+    document.querySelectorAll('[data-copy]').forEach(el => el.onclick = () => { try { navigator.clipboard.writeText(el.dataset.copy); el.textContent = 'Copied'; } catch (e) {} });
+  }
+  function setStatus(id, st) { const s = S.status[id] = S.status[id] || {}; s.st = st; s.at = new Date().toISOString(); queue({ module: id, status: st, backup: s.backup ?? null, lat: pos && pos.lat, lon: pos && pos.lon }); store.set(KEY, S); render(); }
+  function queue(data) { S.queue.push({ type: 'crew.status', mission: O.mi || O.i, data: Object.assign({ at: new Date().toISOString(), team: S.team }, data) }); store.set(KEY, S); flush(); }
+  async function flush() { if (!S.queue.length) return; try { while (S.queue.length) { const r = await fetch('/api/engine/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S.queue[0]) }); if (!r.ok) throw new Error('HTTP ' + r.status); S.queue.shift(); } engineOK = true; } catch (e) { engineOK = false; } store.set(KEY, S); render(); }
+  if (navigator.geolocation) navigator.geolocation.watchPosition(p => { pos = { lat: p.coords.latitude, lon: p.coords.longitude }; if (p.coords.heading != null && !isNaN(p.coords.heading)) heading = p.coords.heading; render(); }, () => {}, { enableHighAccuracy: true, maximumAge: 5000 });
+  window.addEventListener('deviceorientationabsolute', e => { if (e.alpha != null) { heading = 360 - e.alpha; } }, true);
+  window.addEventListener('online', flush); setInterval(flush, 20000);
+  fetch('/api/engine/state').then(r => { engineOK = r.ok; render(); }).catch(() => { engineOK = false; render(); });
+  render();
+}
+}
+</script>
+</body>
+</html>

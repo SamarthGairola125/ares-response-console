@@ -13,7 +13,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const f0 = v => v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('en-IN'), f1 = v => v == null || isNaN(v) ? '—' : (+v).toFixed(1), pc = v => v == null || isNaN(v) ? '—' : (100 * v).toFixed(1) + '%';
 const IST = t => t ? new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST' : '—';
 const LU = A.liveui = { snaps: {}, use: Object.assign({}, L.REC), zones: [], icp: null, local: false, mode: 'replay', liveMeta: null };
-const GROUP = { alerts: 'Stage 1 · detect', weather: 'Stages 5–7 · weather', robust: 'Stages 5–7 · weather', radar: 'Stages 5–7 · weather', imaging: 'Stages 2 & 8 · satellites', occupancy: 'Stage 3 · people', facilities: 'Stage 3 · people', popfusion: 'Stage 3 · people', airspace: 'Stage 5 · airspace & traffic', aircraft: 'Stage 5 · airspace & traffic', gnss: 'Stages 5–8 · positioning', heights: 'Stages 6–7 · placement', fairness: 'Stages 6–7 · placement', routing: 'Stage 8 · deployment', constraints: 'Operator' };
+const GROUP = { alerts: 'Stage 1 · detect', weather: 'Stages 5–7 · weather', robust: 'Stages 5–7 · weather', radar: 'Stages 5–7 · weather', imaging: 'Stages 2 & 8 · satellites', occupancy: 'Stage 3 · people', facilities: 'Stage 3 · people', popfusion: 'Stage 3 · people', airspace: 'Stage 5 · airspace & traffic', aircraft: 'Stage 5 · airspace & traffic', gnss: 'Stages 5–8 · positioning', heights: 'Stages 6–7 · placement', fairness: 'Stages 6–7 · placement', routing: 'Stage 8 · deployment', constraints: 'Operator', exact: 'Stage 7 · fewest modules, proven (v9)', bound: 'Stage 7 · fewest modules, proven (v9)', sosmemory: 'Stage 10 · people estimate (v9)', travellers: 'Stage 10 · people estimate (v9)', occlusion: 'Stage 10 · people estimate (v9)', conformal: 'Stage 10 · people estimate (v9)', dynamics: 'Stage 4 · people over time (v10)', scan: 'Stages 6–7 · camera reach (v10)', anchors: 'Stages 7–8 · order and reach in time (v10)', order: 'Stages 7–8 · order and reach in time (v10)' };
 
 /* ---------- inputs: archived snapshot (published) or live (local app) ---------- */
 (async () => { try { const r = await fetch('/api/meta', { cache: 'no-store' }); if (r.ok) { LU.liveMeta = await r.json(); LU.local = true; } } catch (e) {} })();
@@ -23,19 +23,23 @@ LU.prepare = async (sc) => {
   let snap = null, hrsl = null;
   try { snap = LU.local && LU.mode === 'live' ? await (await fetch(`/api/inputs/${encodeURIComponent(sc.id)}?mode=live`)).json() : await (await fetch(A.pack.base + sc.id + '/v8/inputs.json')).json(); } catch (e) { snap = null; }
   try { const r = await fetch(A.pack.base + sc.id + '/population/hrsl_belief.f32.b64.txt'); if (r.ok) hrsl = b64f32(await r.text()); } catch (e) {}
-  return (LU.snaps[k] = { snap, hrsl });
+  let hazard = null; try { const r = await fetch(A.pack.base + sc.id + '/v9/hazard.json'); if (r.ok) hazard = await r.json(); } catch (e) {} /* v9: stage-2 hazard evidence (archived) */
+  return (LU.snaps[k] = { snap, hrsl, hazard });
 };
 LU.active = () => Object.values(LU.use).some(Boolean) || LU.zones.length > 0 || !!LU.icp;
 LU.key = () => LU.mode + JSON.stringify(LU.use) + JSON.stringify(LU.zones) + JSON.stringify(LU.icp);
 LU.ctx = (sc, built) => {
   const s = LU.snaps[sc.id + '|' + LU.mode] || {}, sn = s.snap || {};
   return { use: Object.assign({}, LU.use, { constraints: LU.use.constraints || LU.zones.length > 0 || !!LU.icp }), eventTime: sn.eventTime || (built.M.pack && built.M.pack.aoi.event), alerts: sn.alerts, weather: sn.weather && !sn.weather.error ? sn.weather : null, imaging: sn.imaging, imagery: sn.imaging, airports: sn.airports && sn.airports.items, gnss: sn.gnss, aircraft: sn.aircraft, radar: sn.radar,
-    routesXY: !LU.icp && sn.routes ? sn.routes.byXY : null, popAlt: s.hrsl && !sc.live ? { cells: s.hrsl, source: 'Meta/CIESIN HRSL v1.5' } : null, zones: LU.zones, icp: LU.icp, teams: 2 };
+    routesXY: !LU.icp && sn.routes ? sn.routes.byXY : null, popAlt: s.hrsl && !sc.live ? { cells: s.hrsl, source: 'Meta/CIESIN HRSL v1.5' } : null, zones: LU.zones, icp: LU.icp, teams: 2,
+    noLiveSolve: true /* v9: the browser uses pre-computed exact plans; the local server (/api/plan) solves new cases */ };
 };
 LU.run = (sc, params, built) => { const out = L.runFull(sc, params, built, LU.ctx(sc, built)), s = LU.snaps[sc.id + '|' + LU.mode] || {}, sn = s.snap || {};
-  out.liveSnap = sn; if (sn.evidence) out.evidence = { meta: sn.evidence, points: L.evidenceCheck(out, sn.evidence.points) };
+  out.liveSnap = sn; if (sn.evidence) out.evidence = { meta: sn.evidence, points: L.evidenceCheck(out, sn.evidence.points) }; out.hazardEvidence = s.hazard || null;
   const all = out.nodes; out.nodes = all.slice(0, out.preNodes); /* the order covers what is raised before sensing; stage-10 replanning modules come later */
-  try { out.order = L.deploymentOrder(out, { mode: LU.mode, eventTime: sn.eventTime, inputs: null }); } finally { out.nodes = all; } out.order.obstruction_notice = notice(out.order); return out; };
+  try { out.order = L.deploymentOrder(out, { mode: LU.mode, eventTime: sn.eventTime, inputs: null }); } finally { out.nodes = all; } out.order.obstruction_notice = notice(out.order);
+  if (out.use.bound && A.v9) setTimeout(() => { A.v9.bound(out, { mip: false, lpTime: 10 }).then(b => { if (out.order && out.order.v9) out.order.v9.bound = { lower_bound: b.lb, proven_optimal: !!(out.steps.optimise.exact && out.steps.optimise.exact.proven), note: b.note }; if (A.app && A.app.out === out) { try { A.app.renderSide(); A.app.renderStageCard(); } catch (e) {} } }).catch(e => { out.steps.optimise.bound = { error: e.message }; }); }, 30); /* v9: LP bound in the browser (exact solves come pre-computed or from the local server) */
+  return out; };
 function notice(o) { return { title: `DRAFT obstruction notice — ARES tethered aerostats, ${o.incident.name}`, text: ['DRAFT — not filed. Tethered balloons with tethers to the ground. Avoid within 500 m laterally.'].concat(o.modules.map(m => `${m.id}  ${m.tether_point.lat.toFixed(5)}N ${m.tether_point.lon.toFixed(5)}E  top ${Math.round(m.tether_point.ground_elev_m + m.height_m + 10)} m AMSL (${m.height_m + 10} m AGL incl. margin), from ${m.raise_at ? IST(m.raise_at) : 'T+' + m.eta_min + ' min'}`), [`Command post ${o.command_post.lat.toFixed(5)}N ${o.command_post.lon.toFixed(5)}E.`]).join('\n') }; }
 
 /* ---------- what each input did in this run (one line each) ---------- */
@@ -58,6 +62,18 @@ function status(o, k) {
     case 'fairness': { const fr = st.optimise.fair; return fr ? { s: fr.some(x => x.share < 0.5 && !x.unreachable) ? 'warn' : 'ok', t: `${fr.length} settlements · ${fr.added.length ? 'modules added for ' + fr.added.join(', ') : 'none needed a module of its own'}` } : { s: 'na', t: 'No named settlements' }; }
     case 'routing': { const ns = o.nodes.filter(n => !n.replan); const road = ns.filter(n => /OSRM/.test(n.travelSrc || '')).length, cut = ns.filter(n => /cut by hazard/.test(n.travelSrc || '')).length; return { s: 'ok', t: `${road} by road (OSRM) · ${cut} re-routed around the hazard · last module up at ${f0(Math.max(...ns.map(n => n.etaHeld ?? n.eta)))} min` }; }
     case 'constraints': return { s: LU.zones.length || LU.icp ? 'ok' : 'na', t: LU.zones.length || LU.icp ? `${LU.zones.length} zone(s)${LU.icp ? ' + command post' : ''}` : 'No operator zones drawn' };
+    /* v10 */
+    case 'order': { const v = o.v10 && o.v10.order; if (!v) return { s: 'na', t: '—' }; const a = v.alive, c = v.clock.chosen, c0 = v.clock.planOrder; return { s: 'ok', t: `${v.method}: ≈ ${f0(a.chosen)} people reached alive (plan order ${f0(a.planOrder)}) · in view by 3 h ${f0(c[180])} (was ${f0(c0[180])}), by 6 h ${f0(c[360])}`, w: v.type === 'earthquake' ? '' : 'survival curve for this hazard is an assumption' }; }
+    case 'anchors': { const v = o.v10 && o.v10.order && o.v10.order.anchors; return v ? { s: 'ok', t: v.note || `${v.count} of ${v.of} modules are anchors (chosen in ≥ 80 % of ${v.bins} weather conditions); they go up first` } : { s: 'na', t: '—' }; }
+    case 'scan': { const v = o.v10 && o.v10.scan; return v ? { s: 'ok', t: `${v.modulesScanning} modules scan · +${v.extraCellsPerModule} cells each beyond the nadir view (zoom ${v.cfg.fovDeg}°, ${v.cfg.dwellS} s a tile, revisit ≤ ${v.cfg.revisitMin} min)`, w: 'zoom, dwell and revisit are assumptions until the gimbal is built' } : { s: 'na', t: '—' }; }
+    case 'dynamics': { const v = o.v10 && o.v10.dynamics; return v ? { s: 'warn', t: `≈ ${f0(v.people)} people moved toward safety over ${v.hours} h (${pc(v.share)} of those exposed); simulated truth moved the same way`, w: 'movement rule is an assumption — a sensitivity, not a default' } : { s: 'na', t: '—' }; }
+    /* v9 */
+    case 'exact': { const x = st.optimise.exact; if (!x) return { s: 'na', t: 'Not run' }; return { s: x.adopted ? 'ok' : (/did not finish|failed|not loaded|no pre-computed/.test(x.status) ? 'na' : 'ok'), t: x.status }; }
+    case 'bound': { const b = st.optimise.bound; if (!b) return { s: 'na', t: 'Working out the bound…' }; if (b.error) return { s: 'na', t: 'Bound not available: ' + b.error }; const x = st.optimise.exact; return { s: 'ok', t: x && x.proven ? `Proven optimal: ${st.optimise.sol.filter(q => !q.fair).length} modules is the fewest that reach the target` : b.note }; }
+    case 'sosmemory': { const u = st.update && st.update.sos; return u ? { s: 'ok', t: `${u.n} people from the call-for-help cluster kept in the final estimate` } : { s: 'na', t: 'No calls for help in this run' }; }
+    case 'travellers': { const g = st.update && st.update.gp2 && st.update.gp2.v9; return g && g.awayShare != null ? { s: 'warn', t: `Away from home: ${pc(g.awayShare)} of people (the simulation's own design; was 15 %) — an assumption until field data` } : { s: 'na', t: '—' }; }
+    case 'occlusion': { const oc = st.update && st.update.gp2 && st.update.gp2.occlusion; return oc ? { s: 'ok', t: `Detection from each module's real hover point · ${f0(oc.cellsSeen)} cells seen · mean ${pc(oc.meanPd)}` } : { s: 'na', t: '—' }; }
+    case 'conformal': { const ci = st.update && st.update.gp2 && st.update.gp2.ci; return ci && ci.lo != null ? { s: 'ok', t: `90 % range ${f0(ci.lo)}–${f0(ci.hi)} people · calibrated on ${ci.calibratedOn}, held in ${pc(ci.testCoverage)} of ${ci.nTest} test runs (simulated)` } : { s: 'na', t: ci ? ci.method : 'No calibration for these settings' }; }
   }
   return { s: 'na', t: '' };
 }
@@ -89,12 +105,19 @@ LU.stageExtra = (app, n) => {
   const st = o.steps, sn = o.liveSnap || {}, box = (items) => items.filter(Boolean).length ? `<div class="v8stage"><p class="eyebrow">Real-world inputs at this stage</p><ul>${items.filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul><button class="btn ghost sm" data-v8="tab">All inputs →</button></div>` : '';
   const line = k => { const s = status(o, k); return o.use[k] && s.s !== 'off' ? `<b>${esc(k)}</b> — ${esc(s.t)}` : ''; };
   if (n === 1) return box([line('alerts')]);
-  if (n === 2) return box([o.wx ? `<b>rain</b> — ${f1(st.evaluate.rain24)} mm in the 24 h window (${esc(o.wx.source)})` : '', line('imaging')]);
+  if (n === 2) { const hz = A.v9 ? A.v9.hazardSummary(o.hazardEvidence) : null, rv = hz && hz.river, rn = hz && hz.rain;
+    return box([o.wx ? `<b>rain</b> — ${f1(st.evaluate.rain24)} mm in the 24 h window (${esc(o.wx.source)})` : '', line('imaging'),
+      rv && rv.signal ? `<b>river (v9)</b> — ${esc(rv.signal)}: ${f0(rv.peakQ)} m³/s on ${esc(rv.peakDay)}, percentile ${(100 * rv.percentile).toFixed(1)} of this river's 1984–2022 days (GloFAS v4)` : '',
+      rn && rn.signal ? `<b>rain thresholds (v9)</b> — ${esc(rn.signal)} · ${f1(rn.sum72mm)} mm in 72 h, ${f1(rn.maxOverCaine)} × Caine (ERA5; ${esc(rn.caveat)})` : '',
+      hz ? `<b>evidence only</b> — these signals do not change placement in v9 Phase 1` : '']); }
   if (n === 3) return box([line('occupancy'), line('facilities'), line('popfusion')]);
+  if (n === 4 && o.use.dynamics) return box([line('dynamics')]);
   if (n === 5) return box([line('airspace'), line('aircraft'), line('gnss'), o.use.weather ? `<b>wind exposure</b> — ridge speed-up from terrain applied to every launch site` : '', line('constraints')]);
-  if (n === 6) return box([line('weather'), line('heights'), st.coverage.blocked && (st.coverage.blocked.wind || st.coverage.blocked.cloud) ? `<b>blocked</b> — site-heights blocked by wind ${st.coverage.blocked.wind}, by cloud ${st.coverage.blocked.cloud} (time-weighted)` : '', line('radar')]);
-  if (n === 7) return box([line('robust'), line('fairness'), op(o)]);
-  if (n === 8) return box([line('routing'), o.nodes.some(m => m.wait) ? `<b>weather holds</b> — ${o.nodes.filter(m => m.wait).map(m => m.id + ' waits ' + m.wait + ' min').join(', ')}` : '', `<b>logistics</b> — crew ${st.deploy.logistics.crew}, helium ${st.deploy.logistics.heliumM3} m³, ≈ ₹${(st.deploy.logistics.costINR / 1e5).toFixed(1)} lakh / 24 h (assumed rates)`, `<b>airspace notice</b> — draft obstruction notice for ATC / rescue helicopters in the Briefing`]);
+  if (n === 6) return box([line('scan'), line('weather'), line('heights'), st.coverage.blocked && (st.coverage.blocked.wind || st.coverage.blocked.cloud) ? `<b>blocked</b> — site-heights blocked by wind ${st.coverage.blocked.wind}, by cloud ${st.coverage.blocked.cloud} (time-weighted)` : '', line('radar')]);
+  if (n === 7) return box([line('robust'), line('fairness'), op(o), line('exact'), line('bound'), line('anchors')]);
+  if (n === 8) return box([line('order'), line('routing'), o.nodes.some(m => m.wait) ? `<b>weather holds</b> — ${o.nodes.filter(m => m.wait).map(m => m.id + ' waits ' + m.wait + ' min').join(', ')}` : '', `<b>logistics</b> — crew ${st.deploy.logistics.crew}, helium ${st.deploy.logistics.heliumM3} m³, ≈ ₹${(st.deploy.logistics.costINR / 1e5).toFixed(1)} lakh / 24 h (assumed rates)`, `<b>airspace notice</b> — draft obstruction notice for ATC / rescue helicopters in the Briefing`]);
+  if (n === 10 && ['sosmemory', 'travellers', 'occlusion', 'conformal'].some(k => o.use[k])) { const sp = st.update.gp2 && st.update.gp2.split;
+    return box([line('sosmemory'), line('travellers'), line('occlusion'), line('conformal'), sp ? `<b>where the estimate comes from</b> — ${f0(sp.seen.est)} people in cells the modules see, ${f0(sp.unseen.est)} outside every view (prior only, less certain)` : '']); }
   if (n >= 9) return `<div class="v8stage"><p class="eyebrow">Stage ${n}</p><p class="src">Unchanged from v7 — this stage belongs to the hardware and ground station. Modules sense from their own planned heights.</p></div>`;
   return '';
 };

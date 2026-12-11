@@ -1,0 +1,51 @@
+{
+ "version": "10.0.0",
+ "node": "v22.23.5",
+ "ran": "2026-12-11T17:11:51.513Z",
+ "passed": 6,
+ "of": 6,
+ "rows": [
+  {
+   "name": "v7 spot fingerprints and v8 vs v7 (stages 1–8)",
+   "file": "tests/regression.mjs",
+   "pass": true,
+   "seconds": 4,
+   "line": "v7 full-pipeline spot fingerprints vs published v7: 20/20 · v8 planPre (all factors off) vs v7 stages 1–8: 95/95 identical"
+  },
+  {
+   "name": "v8 vs v7 full pipeline (stages 1–11)",
+   "file": "tests/regression_full.mjs",
+   "pass": true,
+   "seconds": 5,
+   "line": "v8 runFull (all inputs off) vs v7 pipe.run, stages 1–11: 70/70 identical"
+  },
+  {
+   "name": "v9 switches off = v8 console path",
+   "file": "tests/v9_regression.mjs",
+   "pass": true,
+   "seconds": 11,
+   "line": "v9 (v9 switches off, v8 recommended inputs) vs v8 console path: 40/40 identical"
+  },
+  {
+   "name": "v10 switches off = v9 console path",
+   "file": "tests/v10_regression.mjs",
+   "pass": true,
+   "seconds": 12,
+   "line": "v10 (v10 switches off, v8 + v9 recommended) vs v9 console path: 40/40 identical"
+  },
+  {
+   "name": "engine, opening book, watcher, backups, red team",
+   "file": "tests/v10_engine.mjs",
+   "pass": true,
+   "seconds": 2,
+   "line": "PASS combined stress case is no better than any single stress — 48.6 % · v10 engine checks: 22/22"
+  },
+  {
+   "name": "radar protocol (LD2410 frames)",
+   "file": "tests/v9_radar.mjs",
+   "pass": true,
+   "seconds": 0,
+   "line": "radar library: 12/12 checks pass"
+  }
+ ]
+}
