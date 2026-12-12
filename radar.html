@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARES radar module · live readings and calibration</title>
+<meta name="claude:search" content="Live readings and calibration for a 24 GHz human-presence radar module over Bluetooth. A fan of range gates shows energy per distance band; a three-step session sets thresholds and reports false alarms and detection rates. Includes a simulated demo stream and recording replay.">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eceef1;--panel:#f6f7f9;--panel-2:#e8ebef;--ink:#15181d;--muted:#545d68;--faint:#8a929c;--line:#d6dbe1;--line-2:#e5e8ec;--accent:#e0561f;--accent-soft:#fdeadf;--comm:#2563c4;--ok:#2f8a55;--crit:#c92a2a;--amber:#b7861c;--primary:#15181d;--on-primary:#fff;
+  --f-ui:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;--r-md:10px;--r-lg:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1013;--panel:#14181d;--panel-2:#1b2026;--ink:#e6eaee;--muted:#a0a9b3;--faint:#6e7781;--line:#2a3139;--line-2:#222930;--accent:#ff7a3d;--accent-soft:#3a2216;--comm:#6aa3ff;--ok:#4cc27f;--crit:#ff6b5e;--amber:#f2b632;--primary:#e6eaee;--on-primary:#0d1013}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-ui)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--comm);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:15px;font-weight:600;margin:0}header h1 a{color:inherit;text-decoration:none}header h1 span{color:var(--muted);font-weight:400}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--faint)}.chip.on i{background:var(--comm)}.chip.sim i{background:var(--amber)}.chip.err i{background:var(--crit)}
+.grow{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}.btn:hover{background:var(--panel-2)}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{border-color:var(--crit);color:var(--crit)}
+main{max-width:1240px;margin:0 auto;padding:20px;display:grid;gap:20px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+h2{font-size:15px;margin:0 0 4px;font-weight:600}h3{font-size:13px;margin:16px 0 6px;font-weight:600}
+p.lead{margin:0 0 14px;color:var(--muted);max-width:68ch}
+.fan{width:100%;height:auto;display:block}
+.fan .ring{fill:var(--panel-2);stroke:var(--line);stroke-width:1}
+.fan .lbl{font:11px var(--f-mono);fill:var(--faint)}
+.fan .target{fill:var(--accent)}
+.fanfoot{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:6px}
+.fanfoot b{color:var(--ink);font-weight:600}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden}
+.readout div{background:var(--panel);padding:10px 12px}.readout .k{font-size:12px;color:var(--muted)}.readout .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.readout .v small{font-size:12px;font-weight:400;color:var(--muted)}
+.presence{font-size:22px;font-weight:600}.presence.yes{color:var(--accent)}
+.gates{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+.gates th,.gates td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--line-2)}.gates th{color:var(--muted);font-weight:500}
+.bar{position:relative;height:12px;background:var(--panel-2);border-radius:3px;min-width:110px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--faint)}.bar i.over{background:var(--accent)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;counter-increment:s;background:var(--bg)}
+.steps li h4{margin:0 0 4px;font-size:13px}.steps li h4::before{content:counter(s) ". ";color:var(--muted)}
+.steps li p{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.steps .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.steps .n{font-size:12px;color:var(--muted)}
+.prog{height:4px;background:var(--panel-2);border-radius:2px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--comm);transition:width .2s linear}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0}
+.metric{border:1px solid var(--line-2);border-radius:var(--r-md);padding:10px 12px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric .v small{font-size:12px;color:var(--muted);font-weight:400}
+.note{font-size:12.5px;color:var(--muted);max-width:80ch}.note b{color:var(--ink)}
+.warn{border-left:3px solid var(--amber);padding:8px 12px;background:var(--bg);border-radius:6px;font-size:13px;margin:10px 0}
+.err{border-left-color:var(--crit)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--ink);max-width:560px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+pre.code{font:12px var(--f-mono);background:var(--bg);padding:10px;border-radius:8px;max-height:180px;overflow:auto;white-space:pre-wrap}
+label.inline{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.mono{font-family:var(--f-mono);font-size:12px}
+@media (max-width:860px){.top{grid-template-columns:1fr}.steps,.metrics{grid-template-columns:1fr}header{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="./">ARES</a> <span>radar module</span></h1>
+  <span class="chip" id="chip"><i></i><span id="chipT">Not connected</span></span>
+  <span class="grow"></span>
+  <label class="inline" title="Password set in the HLKRadarTool app; the factory value is HiLink">Bluetooth password <input id="pw" value="HiLink" size="8" class="mono" autocomplete="off"></label>
+  <button class="btn primary" id="bConnect">Connect radar</button>
+  <button class="btn" id="bDemo" title="A simulated stream, for showing the page without the module">Run demo</button>
+  <button class="btn" id="bDisconnect" disabled>Stop</button>
+</header>
+<main>
+  <div id="support" class="warn" hidden></div>
+  <div class="top">
+    <section aria-labelledby="hFan">
+      <h2 id="hFan">What the radar sees</h2>
+      <p class="lead">Each band is one 0.75 m distance gate of the HLK-LD2410 (24 GHz). A band fills with the strongest energy in it, scaled to that gate's threshold; it turns orange when someone is detected there.</p>
+      <svg class="fan" id="fan" viewBox="0 0 640 360" role="img" aria-label="Range gates of the radar with live energy"></svg>
+      <div class="fanfoot"><span>Thresholds: <b id="thrSrc">module factory settings</b></span><span>Frames: <b id="nFrames">0</b></span><span>Rate: <b id="fps">0</b> /s</span><span>Mode: <b id="mode">—</b></span></div>
+    </section>
+    <section aria-labelledby="hNow">
+      <h2 id="hNow">Now</h2>
+      <p class="lead" id="nowLead">Connect the module or run the demo to see readings.</p>
+      <div class="readout">
+        <div><div class="k">Someone present</div><div class="presence" id="rPres">—</div></div>
+        <div><div class="k">Target state</div><div class="v" id="rState">—</div></div>
+        <div><div class="k">Moving target</div><div class="v" id="rMove">—</div></div>
+        <div><div class="k">Still target</div><div class="v" id="rStill">—</div></div>
+        <div><div class="k">Detection distance</div><div class="v" id="rDet">—</div></div>
+        <div><div class="k">Firmware</div><div class="v" id="rFw" style="font-size:14px;padding-top:6px">—</div></div>
+      </div>
+      <h3>Share with the ARES console</h3>
+      <label class="inline"><input type="checkbox" id="share" checked> Send these readings to an ARES console open in this browser</label>
+      <p class="note">An ARES console open in another tab shows them as a live badge on its map, next to the simulated modules. Readings stay in this browser.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="hGates">
+    <h2 id="hGates">Energy per gate</h2>
+    <p class="lead">Moving and still energy (0–100) for each gate, with the threshold in use as a black mark. Energy above the mark counts as a person.</p>
+    <table class="gates" id="gates"><thead><tr><th>Gate</th><th>Range</th><th>Moving</th><th></th><th>Still</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section aria-labelledby="hCal">
+    <h2 id="hCal">Calibrate the radar</h2>
+    <p class="lead">Factory thresholds fire on an empty scene (Phase-2 trial: specificity 0). Record three short scenes where the module will work, and the page sets each gate's threshold just above the empty scene's noise, then measures how often it detects and how often it raises a false alarm.</p>
+    <ol class="steps">
+      <li><h4>Empty scene</h4><p>Nobody within 7 m. Fans, curtains and plants stay as they will be in use.</p><div class="row"><button class="btn" data-rec="empty">Record 60 s</button><span class="n" id="n-empty">0 frames</span></div><div class="prog"><i id="p-empty"></i></div></li>
+      <li><h4>One person still</h4><p>One person sits or lies still 2–4 m in front of the module.</p><div class="row"><button class="btn" data-rec="still">Record 60 s</button><span class="n" id="n-still">0 frames</span></div><div class="prog"><i id="p-still"></i></div></li>
+      <li><h4>One person walking</h4><p>One person walks slowly towards and away from the module, 1–6 m.</p><div class="row"><button class="btn" data-rec="walk">Record 60 s</button><span class="n" id="n-walk">0 frames</span></div><div class="prog"><i id="p-walk"></i></div></li>
+    </ol>
+    <div class="toolbar"><label class="inline">Margin above noise <input id="margin" type="number" min="0" max="30" value="5" style="width:4.5em"></label><button class="btn primary" id="bCal" disabled>Work out thresholds</button><button class="btn" id="bExport" disabled>Download calibration report</button><button class="btn" id="bCsv" disabled>Download recorded frames (CSV)</button><button class="btn danger" id="bWrite" disabled>Write thresholds to the radar</button></div>
+    <div id="calOut" hidden>
+      <div class="metrics">
+        <div class="metric"><div class="k">No false alarm on the empty scene</div><div class="v" id="mSpec">—</div></div>
+        <div class="metric"><div class="k">Walking person detected</div><div class="v" id="mWalk">—</div></div>
+        <div class="metric"><div class="k">Still person detected</div><div class="v" id="mStill">—</div></div>
+      </div>
+      <p class="note" id="calNote"></p>
+      <table class="gates" id="calTable"><thead><tr><th>Gate</th><th>Range</th><th>Empty noise P99 (moving / still)</th><th>Person level P95 (walking / still)</th><th>New threshold (moving / still)</th><th>Factory</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section aria-labelledby="hRec">
+    <h2 id="hRec">Recordings</h2>
+    <p class="lead">Save every frame to a file to replay later, for example at an exhibition without the module, or to attach to the trial report.</p>
+    <div class="toolbar"><button class="btn" id="bRecord" disabled>Start recording</button><button class="btn" id="bSave" disabled>Save recording</button><label class="btn" for="fileIn">Replay a recording</label><input type="file" id="fileIn" accept=".json" hidden><span class="n" id="recN"></span></div>
+    <p class="note"><b>Works in</b> Chrome and Edge on desktop and Android (Web Bluetooth), over https or localhost. Not in Safari, Firefox or on iPhone. Demo readings are simulated and labelled as such everywhere they appear.</p>
+  </section>
+</main>
+
+<dialog id="dlg"><h2>Write thresholds to the radar?</h2><p class="note">These values replace the module's current gate thresholds. You can restore the factory values from the HLKRadarTool app.</p><pre class="code" id="dlgBody"></pre><div class="toolbar" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="dlgNo">Cancel</button><button class="btn danger" id="dlgYes">Write thresholds</button></div></dialog>
+
+<script src="js/ld2410.js"></script>
+<script>
+(function () {
+'use strict';
+const L = window.LD2410, $ = s => document.querySelector(s), G = L.GATES;
+const S = { dev: null, write: null, parser: new L.Parser(), mode: null, frames: 0, t0: 0, last: null, fps: 0, fw: null,
+  factory: null, thr: null, thrSrc: 'factory', rec: { empty: [], still: [], walk: [] }, recording: null, log: [], demo: null, timer: null, cal: null };
+const bc = 'BroadcastChannel' in window ? new BroadcastChannel('ares-radar') : null;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const saved = store.get('ares-radar-cal'); if (saved && saved.move) { S.thr = saved; S.thrSrc = 'calibrated ' + (saved.at || '').slice(0, 10); }
+
+if (!navigator.bluetooth || window.top !== window.self) { const w = $('#support'); w.hidden = false; w.textContent = window.top !== window.self ? 'Inside this embedded view the browser blocks Bluetooth and downloads. To connect the module, open the page on GitHub Pages or from the local app (npm start) in Chrome or Edge. The demo works here.' : 'This browser has no Web Bluetooth, so it cannot reach the module. Open this page in Chrome or Edge on a laptop or an Android phone. The demo and recordings still work here.'; $('#bConnect').disabled = true; }
+
+/* ---------- range fan ---------- */
+const CX = 320, CY = 340, R0 = 26, DR = 34, A0 = -150, A1 = -30; // a 120° fan, like the module's beam
+const pol = (r, a) => [CX + r * Math.cos(a * Math.PI / 180), CY + r * Math.sin(a * Math.PI / 180)];
+function band(r1, r2) { const [x1, y1] = pol(r1, A0), [x2, y2] = pol(r2, A0), [x3, y3] = pol(r2, A1), [x4, y4] = pol(r1, A1); return `M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r1} ${r1} 0 0 0 ${x1} ${y1}Z`; }
+(function drawFan() {
+  const svg = $('#fan'); let h = '';
+  for (let g = 0; g < G; g++) { const r1 = R0 + g * DR, r2 = r1 + DR - 3; h += `<path class="ring" d="${band(r1, r2)}"/><path id="fill${g}" d="${band(r1, r2)}" fill="var(--faint)" fill-opacity="0"/>`; const [lx, ly] = pol(r2 - 6, A1 + 3); h += `<text class="lbl" x="${lx + 6}" y="${ly + 4}">${((g + 1) * L.GATE_M).toFixed(2)} m</text>`; }
+  h += `<circle cx="${CX}" cy="${CY}" r="7" fill="var(--comm)"/><text class="lbl" x="${CX}" y="${CY + 4}" text-anchor="middle" dy="-14">module</text><circle id="tgt" class="target" r="7" cx="-20" cy="-20"/>`;
+  svg.innerHTML = h;
+})();
+(function drawGates() { $('#gates tbody').innerHTML = Array.from({ length: G }, (_, g) => `<tr><td>${g}</td><td class="mono">${(g * L.GATE_M).toFixed(2)}–${((g + 1) * L.GATE_M).toFixed(2)} m</td><td><div class="bar"><i id="gm${g}"></i><b id="tm${g}"></b></div></td><td class="mono" id="vm${g}">—</td><td><div class="bar"><i id="gs${g}"></i><b id="ts${g}"></b></div></td><td class="mono" id="vs${g}">—</td></tr>`).join(''); })();
+const thrNow = () => S.thr || S.factory || { move: Array(G).fill(50), still: Array(G).fill(50) };
+
+function render(f) {
+  const th = thrNow(), cm = v => v ? (v / 100).toFixed(2) + '<small> m</small>' : '—';
+  $('#rPres').textContent = f.presence ? 'Yes' : 'No'; $('#rPres').className = 'presence' + (f.presence ? ' yes' : '');
+  $('#rState').textContent = f.stateName; $('#rMove').innerHTML = f.moveDist ? cm(f.moveDist) + ` <small>energy ${f.moveEnergy}</small>` : '—';
+  $('#rStill').innerHTML = f.stillDist ? cm(f.stillDist) + ` <small>energy ${f.stillEnergy}</small>` : '—'; $('#rDet').innerHTML = cm(f.detectDist);
+  for (let g = 0; g < G; g++) {
+    const m = f.move ? f.move[g] : null, s = f.still ? f.still[g] : null, over = (m != null && m > th.move[g]) || (s != null && s > th.still[g]);
+    const k = f.move ? Math.min(1, Math.max(m / Math.max(1, th.move[g]), s / Math.max(1, th.still[g])) * 0.6) : 0, el = $('#fill' + g);
+    el.setAttribute('fill', over ? 'var(--accent)' : 'var(--faint)'); el.setAttribute('fill-opacity', over ? 0.85 : k.toFixed(3));
+    const bar = (id, v, t) => { const i = $('#g' + id + g); i.style.width = (v ?? 0) + '%'; i.className = v != null && v > t ? 'over' : ''; $('#t' + id + g).style.left = t + '%'; $('#v' + id + g).textContent = v ?? '—'; };
+    bar('m', m, th.move[g]); bar('s', s, th.still[g]);
+  }
+  const t = $('#tgt'); if (f.presence && f.detectDist) { const r = R0 + (f.detectDist / 100) / L.GATE_M * DR, [x, y] = pol(Math.min(r, R0 + G * DR), -90); t.setAttribute('cx', x); t.setAttribute('cy', y); } else { t.setAttribute('cx', -20); t.setAttribute('cy', -20); }
+}
+
+/* ---------- incoming frames ---------- */
+let lastShare = 0, rateN = 0, rateT = performance.now();
+function onFrame(f, simulated) {
+  if (f.kind === 'ack') { if (f.params) { S.factory = { move: f.params.move, still: f.params.still }; if (!S.thr) S.thrSrc = 'module settings (read now)'; $('#thrSrc').textContent = S.thrSrc; } if (f.firmware) { S.fw = f.firmware; $('#rFw').textContent = f.firmware; } return; }
+  S.frames++; rateN++; S.last = f; const now = performance.now(); if (now - rateT > 1000) { S.fps = rateN * 1000 / (now - rateT); rateN = 0; rateT = now; $('#fps').textContent = S.fps.toFixed(1); }
+  $('#nFrames').textContent = S.frames; if (!f.move && S.frames === 30) note('The module is sending basic frames only. Calibration needs engineering mode: stop, check the password and connect again.', true);
+  const stamp = Date.now();
+  for (const k in S.rec) if (S.recording === k && f.move) { S.rec[k].push(f); }
+  if (S.logOn) S.log.push(Object.assign({ t: stamp, sim: !!simulated }, f));
+  render(f);
+  if (bc && $('#share').checked && stamp - lastShare > 250) { lastShare = stamp; const th = thrNow(), cal = S.thr ? L.detects(f, th.move, th.still) : f.presence; bc.postMessage({ t: stamp, simulated: !!simulated, presence: cal, modulePresence: f.presence, state: f.stateName, moveDist: f.moveDist, stillDist: f.stillDist, detectDist: f.detectDist, moveEnergy: f.moveEnergy, stillEnergy: f.stillEnergy, calibrated: !!S.thr, fw: S.fw }); }
+}
+function note(t, bad) { const w = $('#support'); w.hidden = false; w.textContent = t; w.className = 'warn' + (bad ? ' err' : ''); }
+function setChip(cls, txt) { $('#chip').className = 'chip ' + cls; $('#chipT').textContent = txt; $('#mode').textContent = txt; }
+function setRunning(on) { $('#bDisconnect').disabled = !on; $('#bRecord').disabled = !on; document.querySelectorAll('[data-rec]').forEach(b => b.disabled = !on); $('#nowLead').textContent = on ? (S.mode === 'demo' ? 'Simulated readings (demo). Nothing here comes from a real module.' : 'Live readings from the module.') : 'Connect the module or run the demo to see readings.'; }
+
+/* ---------- Bluetooth ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function send(bytes) { if (!S.write) return; if (S.write.writeValueWithoutResponse) await S.write.writeValueWithoutResponse(bytes); else await S.write.writeValue(bytes); await sleep(150); }
+$('#bConnect').onclick = async () => {
+  stopAll();
+  try {
+    setChip('', 'Choosing device…');
+    const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'HLK-LD2410' }, { services: [L.SERVICE] }], optionalServices: [L.SERVICE] });
+    setChip('', 'Connecting to ' + (dev.name || 'radar') + '…'); const srv = await dev.gatt.connect(), svc = await srv.getPrimaryService(L.SERVICE);
+    const nt = await svc.getCharacteristic(L.NOTIFY); S.write = await svc.getCharacteristic(L.WRITE); S.dev = dev; S.mode = 'ble';
+    dev.addEventListener('gattserverdisconnected', () => { setChip('err', 'Disconnected'); setRunning(false); S.dev = null; });
+    nt.addEventListener('characteristicvaluechanged', e => { const v = e.target.value; for (const f of S.parser.push(new Uint8Array(v.buffer, v.byteOffset, v.byteLength))) onFrame(f, false); });
+    await nt.startNotifications();
+    await send(L.CMD.password($('#pw').value || 'HiLink')); await send(L.CMD.enableConfig()); await send(L.CMD.firmware()); await send(L.CMD.readParams()); await send(L.CMD.engineeringOn()); await send(L.CMD.disableConfig());
+    setChip('on', 'Connected · ' + (dev.name || 'radar')); setRunning(true); $('#support').hidden = true;
+  } catch (e) { setChip('err', e.name === 'NotFoundError' ? 'No device chosen' : 'Could not connect'); if (e.name !== 'NotFoundError') note('Connection failed: ' + e.message + '. Check that the module is powered, Bluetooth is on, and the HLKRadarTool app is not connected to it.', true); }
+};
+$('#bDemo').onclick = () => { stopAll(); S.mode = 'demo'; S.demo = new L.Demo(7); S.demo.scene = 'walk'; setChip('sim', 'Demo · simulated'); setRunning(true);
+  S.timer = setInterval(() => { const sc = S.recording || 'walk'; S.demo.scene = sc === 'empty' ? 'empty' : sc === 'still' ? 'still' : 'walk'; for (const f of S.parser.push(L.encodeReport(S.demo.next(0.1)))) onFrame(f, true); }, 100); };
+function stopAll() { if (S.timer) { clearInterval(S.timer); S.timer = null; } if (S.dev && S.dev.gatt.connected) S.dev.gatt.disconnect(); S.dev = null; S.write = null; S.parser = new L.Parser(); S.mode = null; setRunning(false); setChip('', 'Not connected'); }
+$('#bDisconnect').onclick = stopAll;
+
+/* ---------- calibration sessions ---------- */
+document.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => {
+  const k = b.dataset.rec, dur = 60e3, t0 = Date.now(); S.rec[k] = []; S.recording = k; document.querySelectorAll('[data-rec]').forEach(x => x.disabled = true);
+  const tick = setInterval(() => { const f = Math.min(1, (Date.now() - t0) / dur); $('#p-' + k).style.width = (100 * f) + '%'; $('#n-' + k).textContent = S.rec[k].length + ' frames';
+    if (f >= 1) { clearInterval(tick); S.recording = null; document.querySelectorAll('[data-rec]').forEach(x => x.disabled = !(S.dev || S.timer)); $('#bCal').disabled = !(S.rec.empty.length > 20); $('#bCsv').disabled = false; } }, 200);
+});
+$('#bCal').onclick = () => {
+  const c = L.calibrate({ empty: S.rec.empty, still: S.rec.still, walk: S.rec.walk, factory: S.factory, margin: +$('#margin').value || 5 }); S.cal = c;
+  const pc = v => v == null ? '—' : (100 * v).toFixed(0) + '<small> %</small>';
+  $('#mSpec').innerHTML = pc(c.recommended.specificity) + (c.factory ? ` <small>factory ${c.factory.specificity == null ? '—' : (100 * c.factory.specificity).toFixed(0) + ' %'}</small>` : '');
+  $('#mWalk').innerHTML = pc(c.recommended.sensitivityWalking) + (c.factory && c.factory.sensitivityWalking != null ? ` <small>factory ${(100 * c.factory.sensitivityWalking).toFixed(0)} %</small>` : '');
+  $('#mStill').innerHTML = pc(c.recommended.sensitivityStill) + (c.factory && c.factory.sensitivityStill != null ? ` <small>factory ${(100 * c.factory.sensitivityStill).toFixed(0)} %</small>` : '');
+  const weak = c.gates.filter(g => g.moveSeparable === false || g.stillSeparable === false).map(g => g.gate), unvisited = c.gates.filter(g => g.moveVisited === false && g.stillVisited === false).map(g => g.gate);
+  $('#calNote').innerHTML = `Rule: ${c.rule}. Frames used: empty ${c.frames.empty}, still ${c.frames.still}, walking ${c.frames.walk}.` + (weak.length ? ` <b>Gate${weak.length > 1 ? 's' : ''} ${weak.join(', ')}</b> did not separate the person from the background at this margin; treat detections there with care.` : '') + (unvisited.length ? ` Nobody was seen in gate${unvisited.length > 1 ? 's' : ''} ${unvisited.join(', ')} during the sessions, so ${unvisited.length > 1 ? 'they are' : 'it is'} not tested.` : '') + (S.mode === 'demo' ? ' <b>These figures come from the simulated demo stream, not a module.</b>' : '');
+  $('#calTable tbody').innerHTML = c.gates.map(g => `<tr><td>${g.gate}</td><td class="mono">${g.from_m.toFixed(2)}–${g.to_m.toFixed(2)} m</td><td class="mono">${g.emptyMoveP99 ?? '—'} / ${g.emptyStillP99 ?? '—'}</td><td class="mono">${g.moveVisited === false ? 'not visited' : (g.walkMoveP95 ?? '—')} / ${g.stillVisited === false ? 'not visited' : (g.stillStillP95 ?? '—')}</td><td class="mono"><b>${g.move} / ${g.still}</b></td><td class="mono">${S.factory ? S.factory.move[g.gate] + ' / ' + S.factory.still[g.gate] : '—'}</td></tr>`).join('');
+  $('#calOut').hidden = false; $('#bExport').disabled = false; $('#bWrite').disabled = !S.write;
+  S.thr = { move: c.recommended.move, still: c.recommended.still, at: new Date().toISOString(), simulated: S.mode === 'demo' }; S.thrSrc = S.mode === 'demo' ? 'calibrated on the demo stream' : 'calibrated now'; $('#thrSrc').textContent = S.thrSrc; if (S.mode !== 'demo') store.set('ares-radar-cal', S.thr);
+};
+const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+const stamp = () => new Date().toISOString().slice(0, 10);
+$('#bExport').onclick = () => download(`${stamp()}-ares-radar-calibration.json`, JSON.stringify({ tool: 'ARES v9 radar page', module: 'HLK-LD2410 (BLE)', firmware: S.fw, device: S.dev ? S.dev.name : null, simulated: S.mode === 'demo', created: new Date().toISOString(), calibration: S.cal }, null, 1), 'application/json');
+$('#bCsv').onclick = () => { const rows = ['scene,frame,state,move_dist_cm,move_energy,still_dist_cm,still_energy,detect_dist_cm,' + Array.from({ length: G }, (_, g) => 'move_g' + g).join(',') + ',' + Array.from({ length: G }, (_, g) => 'still_g' + g).join(',')];
+  for (const k in S.rec) S.rec[k].forEach((f, i) => rows.push([k, i, f.state, f.moveDist, f.moveEnergy, f.stillDist, f.stillEnergy, f.detectDist, ...(f.move || []), ...(f.still || [])].join(',')));
+  download(`${stamp()}-ares-radar-frames.csv`, rows.join('\n'), 'text/csv'); };
+$('#bWrite').onclick = () => { const c = S.cal; $('#dlgBody').textContent = c.gates.map(g => `gate ${g.gate} (${g.from_m}–${g.to_m} m): moving ${g.move}, still ${g.still}`).join('\n'); $('#dlg').showModal(); };
+$('#dlgNo').onclick = () => $('#dlg').close();
+$('#dlgYes').onclick = async () => { $('#dlg').close(); const c = S.cal; try { await send(L.CMD.password($('#pw').value || 'HiLink')); await send(L.CMD.enableConfig()); for (const g of c.gates) await send(L.CMD.gateSens(g.gate, g.move, g.still)); await send(L.CMD.readParams()); await send(L.CMD.engineeringOn()); await send(L.CMD.disableConfig());
+  await sleep(400); const ok = S.factory && S.factory.move.every((v, g) => v === c.gates[g].move) && S.factory.still.every((v, g) => v === c.gates[g].still); note(ok ? 'Thresholds written and read back from the module: they match.' : 'Thresholds sent, but the read-back does not match yet. Reconnect and check the gate table.', !ok); } catch (e) { note('Writing failed: ' + e.message, true); } };
+
+/* ---------- recordings ---------- */
+$('#bRecord').onclick = () => { if (!S.logOn) { S.log = []; S.logOn = true; $('#bRecord').textContent = 'Stop recording'; } else { S.logOn = false; $('#bRecord').textContent = 'Start recording'; $('#bSave').disabled = !S.log.length; $('#recN').textContent = S.log.length + ' frames recorded'; } };
+$('#bSave').onclick = () => download(`${stamp()}-ares-radar-recording.json`, JSON.stringify({ tool: 'ARES v9 radar page', firmware: S.fw, simulated: S.log.some(f => f.sim), frames: S.log }), 'application/json');
+$('#fileIn').onchange = async e => { const file = e.target.files[0]; if (!file) return; stopAll(); let d; try { d = JSON.parse(await file.text()); } catch (err) { note('That file is not an ARES radar recording.', true); return; }
+  const fr = d.frames || []; if (!fr.length) { note('The recording has no frames.', true); return; } S.mode = 'demo'; setChip(d.simulated ? 'sim' : 'on', 'Replay · ' + file.name + (d.simulated ? ' (simulated)' : '')); setRunning(true); let i = 0;
+  S.timer = setInterval(() => { const f = fr[i++ % fr.length]; onFrame(Object.assign({ kind: 'report' }, f), d.simulated || f.sim); }, Math.max(30, fr.length > 1 ? (fr[1].t - fr[0].t) || 100 : 100)); };
+$('#thrSrc').textContent = S.thrSrc;
+})();
+</script>
+</body>
+</html>
